@@ -64,7 +64,6 @@ def caps_from_ollama(name, ollama_caps):
 
 OVERHEAD = 1.2   # множитель на контекст и буферы
 EXTRA = 0.6      # ГБ запаса
-CPU_DENSE_LIMIT = 5.0  # плотные модели крупнее на CPU слишком медленные
 ENGINE_DISK_GB = 3.0
 
 
@@ -95,16 +94,16 @@ def recommend(hw, engine_installed=True, engine_free_gb=None):
             disk_ok = hw["disk_free_gb"] >= m["size"] + engine_need + 1
         else:
             disk_ok = hw["disk_free_gb"] >= m["size"] + 1 and engine_free_gb >= engine_need + 1
-        # fits — подходит этому ПК: целиком в видеопамяти или умеренная модель на CPU/смешанном режиме.
-        ok = mode == "gpu" or (mode in ("mixed", "cpu") and m["size"] <= CPU_DENSE_LIMIT)
+        # fits — модель помещается в доступную память видеокарты или ОЗУ.
+        ok = mode == "gpu" or mode in ("mixed", "cpu")
         rows.append({**m, "mode": mode, "disk_ok": disk_ok, "fits": disk_ok and ok})
 
     def fits(r, modes):
         return r["disk_ok"] and r["mode"] in modes and not r.get("alt")
 
-    # Надёжнее всего — модель целиком в видеопамяти; иначе умеренная модель на CPU/смешанном режиме.
+    # Надёжнее всего — модель целиком в видеопамяти; иначе самая крупная, проходящая расчёт памяти.
     pick = next((r for r in reversed(rows) if fits(r, ("gpu",))), None) or \
-        next((r for r in reversed(rows) if fits(r, ("mixed", "cpu")) and r["size"] <= CPU_DENSE_LIMIT), None)
+        next((r for r in reversed(rows) if fits(r, ("mixed", "cpu"))), None)
     if pick is None:
         pick = next(r for r in rows if not r.get("alt"))
     for r in rows:
