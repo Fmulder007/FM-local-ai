@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import catalog
 import engine
 import hw
+import library
 
 DONATE_URL = "https://dalink.to/olegche"
 UI_DIR = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "ui")
@@ -389,6 +390,38 @@ class Handler(BaseHTTPRequestHandler):
             reply = chat.get("messages", [])[-1] if chat.get("messages") else None
             return self._json({"id": chat_id, "reply": reply,
                                "generation": chat.get("generation") or {"state": "done"}})
+        if path == "/api/library/search":
+            params = urllib.parse.parse_qs(query)
+            try:
+                result = library.search(params.get("q", [""])[0], params.get("page", [1])[0],
+                                        "refresh" in params)
+                return self._json(result)
+            except Exception as e:  # noqa: BLE001
+                return self._json({"error": str(e)}, 502)
+        if path == "/api/library/tags":
+            params = urllib.parse.parse_qs(query)
+            try:
+                rows = library.tags(params.get("name", [""])[0], "refresh" in params)
+                hw_info = get_hw()
+                paths = engine.paths()
+                engine_need = 0 if engine.status()["installed"] else catalog.ENGINE_DISK_GB
+                assessed = []
+                for item in rows:
+                    size = item.get("size_gb")
+                    if size is None or item.get("cloud"):
+                        assessed.append({**item, "mode": "unknown", "disk_ok": False, "fits": False})
+                        continue
+                    mode = catalog.rate({"size": size}, hw_info)
+                    if paths["same_drive"]:
+                        disk_ok = paths["models"]["free_gb"] >= size + engine_need + 1
+                    else:
+                        disk_ok = (paths["models"]["free_gb"] >= size + 1
+                                   and paths["engine"]["free_gb"] >= engine_need + 1)
+                    fits = disk_ok and mode != "no"
+                    assessed.append({**item, "mode": mode, "disk_ok": disk_ok, "fits": fits})
+                return self._json({"model": params.get("name", [""])[0], "tags": assessed})
+            except Exception as e:  # noqa: BLE001
+                return self._json({"error": str(e)}, 502)
         if path == "/api/model":
             name = urllib.parse.parse_qs(query).get("name", [""])[0]
             info = engine.model_info(name)
@@ -420,9 +453,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         data = self._body()
         if self.path == "/api/setup":
-            model = data.get("model", "")
-            if model not in catalog.BY_ID:
-                return self._json({"error": "unknown_model"}, 400)
+            model = str(data.get("model") or "").strip()
+            if not library.valid_model_reference(model):
+                return self._json({"error": "bad_model_name"}, 400)
             return self._json({"started": engine.start_setup(model)})
         if self.path == "/api/update":
             model = data.get("model")

@@ -18,8 +18,8 @@ Python is not required to run a prebuilt package. The app is designed for Window
 
 ## Features
 
-- **Picks a model for your hardware.** Detects the graphics card (NVIDIA, AMD), VRAM, RAM and free disk space. Recommends the strongest catalog model that fits entirely in VRAM; with no discrete GPU, a lightweight model for the CPU. The picker lists only models suitable for your PC.
-- **A catalog of 34 models:** Qwen3, Gemma 3 and 3n, Llama 3.1 and 3.2, Mistral, Phi-4, DeepSeek-R1, Qwen2.5-Coder, Qwen2.5-VL, LLaVA and gpt-oss. Each model shows its size, run mode (GPU, mixed or CPU) and capability badges: text, code, reasoning, images and tools.
+- **Hardware compatibility estimate.** Detects the graphics card (NVIDIA, AMD), VRAM, RAM and free disk space. Suggests a recommended model but does not restrict your choice to it.
+- **Dynamic Ollama library.** Searches the official library, shows all returned result pages and model tags/quantizations with their sizes and context windows. Marks variants that pass the memory and disk estimate; other variants remain visible too. You can pull any local model by its exact `model:tag` or `author/model:tag` name.
 - **Automated setup.** Downloads the Ollama installer with resume support, verifies its digital signature, installs without administrator rights and downloads the selected model with progress information. You can choose the Ollama and model directories and move models with one button.
 - **Chat.** Streaming replies, Markdown and code blocks, multiple chats, a reasoning mode, attaching text files and images (for models that support them), and response speed in tokens per second.
 - **About the model panel:** capabilities, size, context length, where the model runs (GPU or CPU), and Ollama version.
@@ -30,7 +30,7 @@ Python is not required to run a prebuilt package. The app is designed for Window
 
 | ![Welcome: hardware and the recommended model](docs/screenshots/en/01-welcome.png) | ![Model picker](docs/screenshots/en/04-models.png) |
 |:--|:--|
-| Welcome: hardware and the recommended model | Catalog: only what suits your PC |
+| Welcome: hardware and the recommended model | Catalog: search and variants from Ollama |
 
 | ![About the model panel](docs/screenshots/en/03-about-model.png) | ![Your computer window](docs/screenshots/en/05-computer.png) |
 |:--|:--|

@@ -23,6 +23,7 @@ const S = {
   upd: null, updBusy: false, pending: [], pendingFiles: [],
   stat: null, statFor: null, speed: store.get('speed', {}), pcBusy: false,
   pathEdit: null, pathErr: '', pathBusy: false, modelState: 'unknown',
+  library: { query: '', page: 1, nextPage: 0, results: [], family: '', familyCloud: false, tags: [], busy: false, tagsBusy: false, error: '', onlyFit: false, loaded: false },
 };
 
 const t = (k, v = {}) => (I18N[S.lang][k] ?? I18N.ru[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
@@ -306,39 +307,146 @@ function errText(e) {
 }
 
 /* ---------- каталог моделей ---------- */
-function openModels() { $('#modelsModal').hidden = false; renderModels(); }
+function openModels() {
+  $('#modelsModal').hidden = false;
+  renderModels();
+  if (!S.library.loaded && !S.library.busy) searchLibrary('', 1, false);
+}
+async function searchLibrary(query, page = 1, append = false) {
+  const l = S.library;
+  l.query = String(query ?? l.query).trim();
+  l.page = page;
+  l.busy = true; l.error = '';
+  if (!append) { l.results = []; l.nextPage = 0; l.family = ''; l.tags = []; }
+  renderModels();
+  try {
+    const response = await api('/api/library/search?q=' + encodeURIComponent(l.query) + '&page=' + page);
+    const data = await response.json();
+    if (!response.ok || data.error) throw new Error(data.error || response.statusText);
+    const incoming = data.results || [];
+    if (append) {
+      const known = new Set(l.results.map((item) => item.model));
+      l.results.push(...incoming.filter((item) => !known.has(item.model)));
+    } else l.results = incoming;
+    l.nextPage = data.next_page || 0;
+    l.loaded = true;
+  } catch (e) {
+    l.error = e.message || t('libraryFailed');
+  } finally {
+    l.busy = false;
+    renderModels();
+  }
+}
+async function loadLibraryTags(model, cloud = false) {
+  const l = S.library;
+  l.family = model; l.familyCloud = cloud; l.tags = []; l.tagsBusy = true; l.error = '';
+  renderModels();
+  try {
+    const response = await api('/api/library/tags?name=' + encodeURIComponent(model));
+    const data = await response.json();
+    if (!response.ok || data.error) throw new Error(data.error || response.statusText);
+    l.tags = (data.tags || []).map((tag) => ({ ...tag, cloud: tag.cloud || cloud }));
+  } catch (e) {
+    l.error = e.message || t('libraryTagsFailed');
+  } finally {
+    l.tagsBusy = false;
+    renderModels();
+  }
+}
+function libraryModeText(tag) {
+  if (tag.cloud) return t('libraryCloud');
+  if (tag.mode === 'unknown') return t('libraryUnknown');
+  return t('mode_' + (tag.mode || 'no')) + (!tag.disk_ok ? ' · ' + t('noDisk') : '');
+}
+async function installLibraryModel(id, size, mode, diskOk, cloud = false) {
+  if (cloud) return;
+  const status = mode === 'unknown' ? t('libraryUnknown') : t('mode_' + (mode || 'no')) + (!diskOk ? ' · ' + t('noDisk') : '');
+  const sizeText = size || t('libraryUnknownSize');
+  const message = t('libraryInstallText', { sel: id, size: sizeText, status });
+  if (!(await confirmDlg(t('libraryInstallTitle'), message))) return;
+  $('#modelsModal').hidden = true;
+  startInstall(id);
+}
 function renderModels() {
   const inChat = installedIds().length > 0;
   const rows = S.st.models;
   const have = new Set(installedIds());
-  const row = (m, extra) => `<div class="mrow ${m.id === S.model && inChat ? 'on' : ''}">
-    <div class="info"><div class="t">${esc(m.title)} ${m.recommended ? `<span class="star">★ ${t('recommended')}</span>` : ''}</div>
-    <div class="d">${t('tag_' + m.tag)}</div><div class="badges" style="margin-top:6px">${modelBadges(m)}</div>
-    ${capChips(capsOf(m.id), false)}</div>${extra}</div>`;
-  let html = '';
+  const l = S.library;
+  let html = '<div class="library-tools">'
+    + '<form id="librarySearchForm" class="library-search"><input id="libraryQuery" type="search" value="' + esc(l.query) + '" placeholder="' + esc(t('librarySearchPlaceholder')) + '">'
+    + '<button class="btn primary" type="submit">' + t('librarySearchBtn') + '</button></form>'
+    + '<p class="muted small">' + t('libraryHint') + '</p>'
+    + '<form id="libraryManualForm" class="library-search"><input id="libraryManualName" type="text" placeholder="' + esc(t('libraryManualPlaceholder')) + '">'
+    + '<button class="btn" type="submit">' + t('libraryManualBtn') + '</button></form>'
+    + '<label class="library-filter"><input id="libraryOnlyFit" type="checkbox" ' + (l.onlyFit ? 'checked' : '') + '> ' + t('libraryOnlyFit') + '</label>'
+    + '</div>';
   if (inChat) {
-    html += `<div class="sect">${t('installed')}</div>`;
-    html += rows.filter((m) => have.has(m.id)).map((m) => row(m, m.id === S.model
-      ? `<span class="badge good">${t('inUse')}</span>`
-      : `<button class="btn sm primary" data-use="${m.id}">${t('use')}</button>`
-      + `<button class="btn sm danger" data-del="${m.id}">${t('remove')}</button>`)).join('');
-    const extra = S.st.installed.filter((i) => !modelById(i.id));
-    html += extra.map((i) => `<div class="mrow"><div class="info"><div class="t">${esc(i.id)}</div>${capChips(i.caps || [], false)}</div>
-      ${i.id === S.model ? `<span class="badge good">${t('inUse')}</span>` : `<button class="btn sm primary" data-use="${esc(i.id)}">${t('use')}</button>`}</div>`).join('');
-    html += `<div class="sect">${t('available')}</div>`;
+    html += '<div class="sect">' + t('installed') + '</div>';
+    html += rows.filter((m) => have.has(m.id)).map((m) => {
+      const extra = m.id === S.model
+        ? '<span class="badge good">' + t('inUse') + '</span>'
+        : '<button class="btn sm primary" data-use="' + esc(m.id) + '">' + t('use') + '</button>'
+          + '<button class="btn sm danger" data-del="' + esc(m.id) + '">' + t('remove') + '</button>';
+      return '<div class="mrow ' + (m.id === S.model ? 'on' : '') + '"><div class="info"><div class="t">' + esc(m.title)
+        + (m.recommended ? ' <span class="star">' + t('recommended') + '</span>' : '') + '</div>'
+        + '<div class="badges" style="margin-top:6px">' + modelBadges(m) + '</div>'
+        + capChips(capsOf(m.id), false) + '</div>' + extra + '</div>';
+    }).join('');
+    const extraModels = S.st.installed.filter((item) => !modelById(item.id));
+    if (extraModels.length) html += extraModels.map((item) => '<div class="mrow"><div class="info"><div class="t">' + esc(item.id)
+      + '</div>' + capChips(item.caps || [], false) + '</div>'
+      + (item.id === S.model ? '<span class="badge good">' + t('inUse') + '</span>'
+        : '<button class="btn sm primary" data-use="' + esc(item.id) + '">' + t('use') + '</button>')
+      + '<button class="btn sm danger" data-del="' + esc(item.id) + '">' + t('remove') + '</button></div>').join('');
   }
-  // Предлагаем только то, что подходит этому ПК (fits из catalog.recommend); если ничего — хотя бы рекомендованную.
-  const fit = rows.filter((m) => !have.has(m.id) && m.fits);
-  const list = fit.length ? fit : rows.filter((m) => !have.has(m.id) && m.recommended);
-  if (list.length) html += `<p class="muted small">${t(fit.length ? 'fitNote' : 'noFit')}</p>`;
-  html += list.map((m) => row(m,
-    `<button class="btn sm primary" data-get="${m.id}">${inChat ? t('installModel') : t('use')}</button>`)).join('');
-  html += `<p class="muted small note">${t('noGenNote')}</p>`;
+  html += '<div class="sect">' + t('libraryTitle') + '</div>';
+  if (l.busy) html += '<p class="muted small">' + t('libraryLoading') + '</p>';
+  if (l.error) html += '<p class="err small">' + esc(l.error) + '</p>';
+  if (!l.busy && !l.error && l.loaded && !l.results.length) html += '<p class="muted small">' + t('libraryEmpty') + '</p>';
+  html += l.results.map((item) => '<div class="mrow"><div class="info"><div class="t">' + esc(item.model)
+    + (item.cloud ? ' <span class="badge">' + t('libraryCloud') + '</span>' : '') + '</div>'
+    + '<div class="d">' + esc(item.summary || '') + '</div><div class="d">' + t('libraryDownloads') + ': ' + esc(item.downloads || '—')
+    + ' · ' + t('libraryTags') + ': ' + esc(item.tag_count || '—') + ' · ' + esc(item.updated || '') + '</div></div>'
+    + '<button class="btn sm" data-family="' + esc(item.model) + '" data-cloud="' + (item.cloud ? '1' : '0') + '">' + t('libraryVariants') + '</button></div>').join('');
+  if (l.nextPage && !l.busy) html += '<button class="btn wide" id="libraryMoreBtn">' + t('libraryMore') + '</button>';
+  if (l.family) {
+    html += '<div class="sect">' + t('libraryVariantsTitle', { name: l.family }) + '</div>';
+    if (l.tagsBusy) html += '<p class="muted small">' + t('libraryTagsLoading') + '</p>';
+    const tags = l.tags.filter((tag) => !l.onlyFit || tag.fits);
+    if (!l.tagsBusy && !tags.length && !l.error) html += '<p class="muted small">' + (l.onlyFit ? t('libraryNoFit') : t('libraryNoTags')) + '</p>';
+    html += tags.map((tag) => {
+      const blocked = tag.cloud;
+      const status = libraryModeText(tag);
+      const size = tag.size || t('libraryUnknownSize');
+      return '<div class="mrow"><div class="info"><div class="t">' + esc(tag.id) + (tag.latest ? ' <span class="badge">' + t('libraryLatest') + '</span>' : '') + '</div>'
+        + '<div class="badges"><span class="badge">' + esc(size) + '</span><span class="badge">' + esc(status) + '</span></div>'
+        + '<div class="d">' + esc(tag.context || '') + (tag.input ? ' · ' + esc(tag.input) : '') + '</div></div>'
+        + '<button class="btn sm primary" data-pull="' + esc(tag.id) + '" data-size="' + esc(size) + '" data-mode="' + esc(tag.mode || 'unknown')
+        + '" data-disk="' + (tag.disk_ok ? '1' : '0') + '" ' + (blocked ? 'disabled' : '') + '>' + t('installModel') + '</button></div>';
+    }).join('');
+  }
   const body = $('#modelsBody');
   body.innerHTML = html;
-  body.querySelectorAll('[data-get]').forEach((b) => { b.onclick = () => pickModel(b.dataset.get, inChat); });
-  body.querySelectorAll('[data-use]').forEach((b) => { b.onclick = () => useModel(b.dataset.use); });
-  body.querySelectorAll('[data-del]').forEach((b) => { b.onclick = () => removeModel(b.dataset.del); });
+  $('#librarySearchForm').onsubmit = (event) => { event.preventDefault(); searchLibrary($('#libraryQuery').value, 1, false); };
+  $('#libraryManualForm').onsubmit = (event) => {
+    event.preventDefault();
+    const id = $('#libraryManualName').value.trim();
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)?(?::[A-Za-z0-9][A-Za-z0-9._-]*)?$/.test(id)) {
+      l.error = t('libraryBadName'); renderModels(); return;
+    }
+    installLibraryModel(id, '', 'unknown', false);
+  };
+  $('#libraryOnlyFit').onchange = () => { l.onlyFit = $('#libraryOnlyFit').checked; renderModels(); };
+  if ($('#libraryMoreBtn')) $('#libraryMoreBtn').onclick = () => searchLibrary(l.query, l.nextPage, true);
+  body.querySelectorAll('[data-family]').forEach((button) => {
+    button.onclick = () => loadLibraryTags(button.dataset.family, button.dataset.cloud === '1');
+  });
+  body.querySelectorAll('[data-pull]').forEach((button) => {
+    button.onclick = () => installLibraryModel(button.dataset.pull, button.dataset.size, button.dataset.mode,
+      button.dataset.disk === '1', false);
+  });
+  body.querySelectorAll('[data-use]').forEach((button) => { button.onclick = () => useModel(button.dataset.use); });
+  body.querySelectorAll('[data-del]').forEach((button) => { button.onclick = () => removeModel(button.dataset.del); });
 }
 
 // Спрашиваем подтверждение везде, где меняется выбор модели.
