@@ -228,3 +228,107 @@ details.think summary { cursor: pointer; font-weight: 600; }
 .prow small { white-space: nowrap; font-size: 11.5px; }
 .pinput { flex: 1; min-width: 0; background: var(--panel-2); border: 1px solid var(--accent); border-radius: 8px; color: var(--text); font: 12.5px ui-monospace, Consolas, monospace; padding: 6px 8px; outline: 0; }
 .paths .err { margin: 2px 0 0; }
+
+/* ---------- плоская монохромная тема ---------- */
+:root {
+  --bg: #111111;
+  --panel: #1b1b1b;
+  --panel-2: #252525;
+  --line: #383838;
+  --text: #f2f2f2;
+  --muted: #aaaaaa;
+  --accent: #f2f2f2;
+  --accent-2: #f2f2f2;
+  --good: #d0d0d0;
+  --warn: #bdbdbd;
+  --bad: #e0e0e0;
+  --grad: #f2f2f2;
+  --user-bg: #252525;
+  --shadow: none;
+  --code-bg: #151515;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f2f2f2;
+  --line: #d8d8d8;
+  --text: #111111;
+  --muted: #666666;
+  --accent: #111111;
+  --accent-2: #111111;
+  --good: #333333;
+  --warn: #555555;
+  --bad: #222222;
+  --grad: #111111;
+  --user-bg: #f2f2f2;
+  --shadow: none;
+  --code-bg: #f5f5f5;
+  color-scheme: light;
+}
+
+/* Выключаем эффекты отрисовки и постоянные анимации. */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  background-image: none !important;
+  transform: none !important;
+}
+.aurora { display: none !important; }
+
+.top, .side, .card, .comp-box, .modal, .stat, .paths, .kv,
+.side-stats, .mrow, .reply-lang, .icon-btn, .seg, .tool, .badge,
+.fchip, .codeblock pre, .sugg button {
+  background-color: var(--panel);
+}
+.top { background-color: var(--panel); }
+.hero h1 { background: none !important; color: var(--text) !important; -webkit-text-fill-color: var(--text); }
+.rec { border-color: var(--line); }
+.rec::before { display: none !important; }
+
+.brand em { color: var(--text); background: var(--panel-2); }
+.seg button.on { background: var(--text); color: var(--bg); }
+.help-btn { color: var(--bg); background: var(--text); border: 1px solid var(--line); }
+.chip .dot, .chip .upd { background: var(--muted); }
+.chip .dot { box-shadow: none; }
+
+.badge.good, .badge.warn, .badge.bad,
+.cap.yes, .capitem em, .warnt, .err, .link {
+  color: var(--text) !important;
+}
+.badge.good, .badge.warn, .badge.bad, .cap.yes { border-color: var(--line); }
+.btn.primary, .send, .tool.on, .capitem.yes .ic {
+  color: var(--bg);
+  background: var(--text);
+  border: 1px solid var(--text);
+}
+.btn.danger-fill, .attach-list .th button {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+}
+.btn.danger, .link { color: var(--text); }
+.uchecks input { accent-color: var(--text); }
+
+.bar i, .bar.busy i { background: var(--text); }
+.bar.busy i { background-image: none; }
+.msg.ai .avatar { color: var(--bg); background: var(--text); }
+.msg.user .bubble {
+  color: var(--text);
+  background: var(--user-bg);
+  border: 1px solid var(--line);
+}
+.tool.on { color: var(--bg); }
+.capitem.yes .ic { color: var(--text); background: var(--panel-2); border: 1px solid var(--line); }
+.sugg button:hover, .btn:hover, .icon-btn:hover, .chip:hover {
+  background: var(--panel-2);
+}
+.chat-item:hover, .chat-item.on { background: var(--panel-2); }
+.cursor::after { color: var(--text); }
+.dots::after { content: "..."; }
+.spinner { border-top-color: var(--text); }
+
