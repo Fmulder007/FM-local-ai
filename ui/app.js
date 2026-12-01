@@ -418,11 +418,14 @@ function renderModels() {
       const blocked = tag.cloud;
       const status = libraryModeText(tag);
       const size = tag.size || t('libraryUnknownSize');
+      const action = have.has(tag.id)
+        ? (tag.id === S.model ? '<span class="badge good">' + t('inUse') + '</span>'
+          : '<button class="btn sm primary" data-use="' + esc(tag.id) + '">' + t('use') + '</button>')
+        : '<button class="btn sm primary" data-pull="' + esc(tag.id) + '" data-size="' + esc(size) + '" data-mode="' + esc(tag.mode || 'unknown')
+          + '" data-disk="' + (tag.disk_ok ? '1' : '0') + '" ' + (blocked ? 'disabled' : '') + '>' + t('installModel') + '</button>';
       return '<div class="mrow"><div class="info"><div class="t">' + esc(tag.id) + (tag.latest ? ' <span class="badge">' + t('libraryLatest') + '</span>' : '') + '</div>'
         + '<div class="badges"><span class="badge">' + esc(size) + '</span><span class="badge">' + esc(status) + '</span></div>'
-        + '<div class="d">' + esc(tag.context || '') + (tag.input ? ' · ' + esc(tag.input) : '') + '</div></div>'
-        + '<button class="btn sm primary" data-pull="' + esc(tag.id) + '" data-size="' + esc(size) + '" data-mode="' + esc(tag.mode || 'unknown')
-        + '" data-disk="' + (tag.disk_ok ? '1' : '0') + '" ' + (blocked ? 'disabled' : '') + '>' + t('installModel') + '</button></div>';
+        + '<div class="d">' + esc(tag.context || '') + (tag.input ? ' · ' + esc(tag.input) : '') + '</div></div>' + action + '</div>';
     }).join('');
   }
   const body = $('#modelsBody');

@@ -49,7 +49,7 @@ The Ollama installer and application require about 3 GB of disk space, plus spac
 ## Data and network access
 
 - Chat requests are processed by Ollama running on the same computer (usually at `127.0.0.1:11434`).
-- Network access is used to download Ollama from `ollama.com`, models from `registry.ollama.ai`, and check for updates through GitHub and the Ollama registry.
+- Network access is used to search and browse the library on `ollama.com`, download Ollama and models from `registry.ollama.ai`, and check for updates through GitHub and the Ollama registry. Once a model is downloaded, chat itself runs locally.
 - Application settings are stored in `%APPDATA%\\LocalAI`.
 - Chats and unfinished replies are stored as individual JSON files in `%APPDATA%\LocalAI\chats`, without SQLite. Generation continues while the browser tab is closed, as long as the computer stays on and LocalAI with Ollama keep running. Reopening the page restores the conversation and the active reply. History from the previous embedded WebView window is not migrated automatically.
 - No Local AI account is required to use the chat.
