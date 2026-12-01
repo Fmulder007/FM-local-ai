@@ -524,18 +524,13 @@ async function addImages(files) {
   renderAttach(bad ? t('imgErr') : '');
 }
 
-/* ---------- текстовые файлы ---------- */
-const TEXT_EXTS = ['txt', 'md', 'markdown', 'csv', 'tsv', 'json', 'jsonl', 'xml', 'yaml', 'yml', 'toml', 'ini', 'cfg', 'conf', 'log',
-  'html', 'htm', 'css', 'scss', 'js', 'mjs', 'cjs', 'ts', 'tsx', 'jsx', 'vue', 'py', 'ipynb', 'java', 'kt', 'c', 'h', 'cpp', 'hpp', 'cc',
-  'cs', 'go', 'rs', 'rb', 'php', 'swift', 'sql', 'sh', 'bat', 'cmd', 'ps1', 'lua', 'r', 'pl', 'tex', 'srt', 'env', 'gitignore'];
+/* ---------- вложения с текстовым содержимым ---------- */
 const FILE_MAX_KB = 200, FILES_MAX = 5;   // ~50 тыс. токенов на файл — больше всё равно не влезет в контекст
-const isText = (f) => TEXT_EXTS.includes(f.name.split('.').pop().toLowerCase()) || f.type.startsWith('text/');
 const fmtKB = (b) => `${fmtNum(Math.max(1, Math.round(b / 1024)))} ${S.lang === 'ru' ? 'КБ' : 'KB'}`;
 async function addFiles(files) {
   let err = '';
   for (const f of files) {
     if (S.pendingFiles.length >= FILES_MAX) { err = t('fileMany', { n: FILES_MAX }); break; }
-    if (!isText(f)) { err = t('fileType', { name: f.name }); continue; }
     if (f.size > FILE_MAX_KB * 1024) { err = t('fileBig', { name: f.name, max: FILE_MAX_KB }); continue; }
     const text = await f.text().catch(() => null);
     if (text === null || text.includes('\u0000')) { err = t('fileType', { name: f.name }); continue; }
@@ -769,7 +764,6 @@ $('#compTools').onclick = (e) => {
   if (k === 'image') $('#fileInput').click();
   if (k === 'think') { S.think = !S.think; store.set('think', S.think); renderTools(capsOf(S.model)); }
 };
-$('#docInput').accept = TEXT_EXTS.map((x) => '.' + x).join(',');
 $('#docInput').onchange = (e) => { addFiles([...e.target.files]); e.target.value = ''; };
 $('#newChatBtn').onclick = () => { if (!S.streaming) { newChat(); renderChat(); } };
 $('#messages').addEventListener('click', (e) => {
