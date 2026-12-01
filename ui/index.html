@@ -25,6 +25,11 @@
     <svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
   </button>
   <div class="seg" id="langSeg"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+  <select class="reply-lang" id="replyLang" aria-label="Язык ответов модели" title="Язык ответов модели">
+    <option value="auto" data-i18n="replyLangAuto">Автоматически</option>
+    <option value="ru" data-i18n="replyLangRu">Русский</option>
+    <option value="en" data-i18n="replyLangEn">Английский</option>
+  </select>
   <button class="icon-btn exit-btn" id="exitBtn" title="Завершить LocalAI" aria-label="Завершить LocalAI">
     <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>

@@ -220,6 +220,13 @@ class Handler(BaseHTTPRequestHandler):
                 return emit({"error": "engine_not_running"})
             caps = engine.caps(model)
             messages = data.get("messages", [])
+            reply_language = data.get("reply_lang")
+            language_prompt = {
+                "ru": "Отвечай пользователю на русском языке. Если он явно просит другой язык, выполни эту просьбу.",
+                "en": "Reply to the user in English. If they explicitly request another language, follow that request.",
+            }.get(reply_language)
+            if language_prompt:
+                messages.insert(0, {"role": "system", "content": language_prompt})
             if "vision" not in caps:
                 messages = [{k: v for k, v in m.items() if k != "images"} for m in messages]
             body = {"model": model, "messages": messages, "stream": True, "keep_alive": -1}

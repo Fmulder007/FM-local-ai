@@ -15,6 +15,7 @@ const getJSON = async (p) => (await api(p)).json();
 let popFrom = Infinity;
 const S = {
   lang: store.get('lang', (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en'),
+  replyLang: store.get('replyLang', 'auto'),
   theme: store.get('theme', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'),
   view: 'scan', st: null, sel: null, model: store.get('model', null),
   chats: store.get('chats', []), chat: store.get('chat', null), think: store.get('think', false),
@@ -71,6 +72,9 @@ function applyLang() {
   $('#themeBtn').title = t('theme');
   $('#exitBtn').title = t('exitApp');
   $('#exitBtn').setAttribute('aria-label', t('exitApp'));
+  $('#replyLang').value = ['auto', 'ru', 'en'].includes(S.replyLang) ? S.replyLang : 'auto';
+  $('#replyLang').title = t('replyLangTip');
+  $('#replyLang').setAttribute('aria-label', t('replyLangTip'));
   $('#input').placeholder = t('placeholder');
   render();
 }
@@ -720,7 +724,7 @@ async function send(text) {
     }
     if (near) box.scrollTop = box.scrollHeight; };
   try {
-    const resp = await api('/api/chat', { model, messages: history, think: S.think }, ctrl.signal);
+    const resp = await api('/api/chat', { model, messages: history, think: S.think, reply_lang: S.replyLang }, ctrl.signal);
     const reader = resp.body.getReader(), dec = new TextDecoder();
     let buf = '';
     for (;;) {
@@ -824,6 +828,7 @@ $('#exitBtn').onclick = async () => {
 };
 $('#themeBtn').onclick = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; store.set('theme', S.theme); applyTheme(); };
 document.querySelectorAll('#langSeg button').forEach((b) => { b.onclick = () => { S.lang = b.dataset.lang; store.set('lang', S.lang); applyLang(); }; });
+$('#replyLang').onchange = () => { S.replyLang = $('#replyLang').value; store.set('replyLang', S.replyLang); };
 
 /* ---------- запуск ---------- */
 async function boot() {
