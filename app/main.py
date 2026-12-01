@@ -1,12 +1,10 @@
-"""Точка входа: поднимает локальный сервер и открывает LocalAI в обычном браузере."""
+"""Точка входа: запускает постоянный локальный сервер и открывает LocalAI в браузере."""
 import os
 import sys
-import time
 import traceback
 import webbrowser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 DATA_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "LocalAI")
 
 
@@ -16,34 +14,32 @@ def log(text):
         f.write(text + "\n")
 
 
-def run_browser(url):
-    """Открывает новую вкладку браузера и держит сервер, пока вкладка активна."""
-    import server
-
+def open_browser(url):
     if not webbrowser.open_new_tab(url):
         raise RuntimeError("browser_open_failed")
-
-    started = time.time()
-    while True:
-        if server.quit_event.wait(2):
-            return
-        now = time.time()
-        last_ping = server.last_ping["t"]
-        # В фоновых вкладках браузеры замедляют таймеры. Даём три минуты без ping.
-        if last_ping and now - last_ping > 180:
-            return
-        if not last_ping and now - started > 60:
-            return
 
 
 def main():
     import engine
     import server
-    _, url = server.start()
+    existing = server.running_url()
+    if existing:
+        open_browser(existing)
+        return
     try:
-        run_browser(url)
+        srv, url = server.start()
+    except OSError:
+        existing = server.running_url()
+        if existing:
+            open_browser(existing)
+            return
+        raise
+    try:
+        open_browser(url)
+        server.quit_event.wait()
     finally:
-        # После закрытия вкладки LocalAI останавливаем Ollama, чтобы освободить видеопамять.
+        srv.shutdown()
+        srv.server_close()
         engine.shutdown()
 
 

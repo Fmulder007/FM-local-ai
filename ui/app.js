@@ -35,6 +35,13 @@ const installedIds = () => S.st.installed.map((m) => m.id);
 const fmtNum = (n) => Number(n).toLocaleString(S.lang === 'ru' ? 'ru-RU' : 'en-US');
 // Возможности: у установленной модели — из Ollama, у остальных — из каталога.
 const capsOf = (id) => S.st?.installed.find((m) => m.id === id)?.caps || modelById(id)?.caps || [];
+function warmModel(id) {
+  if (!id) return;
+  api('/api/model/select', { model: id }).then(async (r) => {
+    const data = await r.json();
+    if (!r.ok || !data.ok) console.error('LocalAI model load:', data.error || r.statusText);
+  }).catch((e) => console.error('LocalAI model load:', e));
+}
 
 /* ---------- значки возможностей ---------- */
 const CAPS = ['text', 'code', 'think', 'vision', 'tools', 'image_gen', 'video_gen'];
@@ -62,6 +69,8 @@ function applyLang() {
   document.querySelectorAll('#langSeg button').forEach((b) => b.classList.toggle('on', b.dataset.lang === S.lang));
   $('#helpBtn').title = t('helpTip');
   $('#themeBtn').title = t('theme');
+  $('#exitBtn').title = t('exitApp');
+  $('#exitBtn').setAttribute('aria-label', t('exitApp'));
   $('#input').placeholder = t('placeholder');
   render();
 }
@@ -233,7 +242,7 @@ function watchJob() {
         return;
       }
       S.model = S.job.model; store.set('model', S.model);
-      newChat(); show('chat'); render(); checkUpdates(false);
+      newChat(); show('chat'); render(); warmModel(S.model); checkUpdates(false);
     }
   };
   S.poll = setInterval(tick, 700); tick();
@@ -337,7 +346,7 @@ async function pickModel(id, inChat) {
 async function useModel(id) {
   const m = modelById(id);
   if (!(await confirmDlg(t('cSwitchTitle'), t('cSwitchText', { sel: m ? m.title : id })))) return;
-  S.model = id; store.set('model', id); $('#modelsModal').hidden = true; render();
+  S.model = id; store.set('model', id); $('#modelsModal').hidden = true; render(); warmModel(id);
 }
 async function removeModel(id) {
   const m = modelById(id);
@@ -801,6 +810,18 @@ $('#pcModal').onclick = (e) => { if (e.target.id === 'pcModal') $('#pcModal').hi
 $('#modelsClose').onclick = () => { $('#modelsModal').hidden = true; };
 $('#modelsModal').onclick = (e) => { if (e.target.id === 'modelsModal') $('#modelsModal').hidden = true; };
 $('#helpBtn').onclick = async () => { try { await api('/api/help', {}); } catch { window.open('https://dalink.to/olegche', '_blank'); } };
+$('#exitBtn').onclick = async () => {
+  if (!(await confirmDlg(t('exitTitle'), t('exitText'), { yes: t('exitConfirm'), no: t('cancel'), danger: true }))) return;
+  $('#exitBtn').disabled = true;
+  try {
+    const r = await (await api('/api/quit', {})).json();
+    if (!r.ok) throw new Error('shutdown_failed');
+    document.body.innerHTML = '<main class="view center"><h2>' + esc(t('exitDone')) + '</h2></main>';
+  } catch (e) {
+    $('#exitBtn').disabled = false;
+    console.error('LocalAI shutdown:', e);
+  }
+};
 $('#themeBtn').onclick = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; store.set('theme', S.theme); applyTheme(); };
 document.querySelectorAll('#langSeg button').forEach((b) => { b.onclick = () => { S.lang = b.dataset.lang; store.set('lang', S.lang); applyLang(); }; });
 
@@ -814,6 +835,9 @@ async function boot() {
   if (job && job.state === 'running') { S.job = job; return watchJob(); }
   if (installedIds().length) { ensureModel(); show('chat'); } else show('welcome');
   render();
-  if (installedIds().length) checkUpdates(false);
+  if (installedIds().length) {
+    warmModel(S.model);
+    checkUpdates(false);
+  }
 }
 boot().catch((e) => { document.querySelector('#v-scan p').textContent = String(e); });

@@ -158,9 +158,18 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/uninstall":
             return self._json({"started": engine.start_uninstall(data.get("parts") or [])})
         if self.path == "/api/quit":
-            if not engine.DEMO:
-                quit_event.set()
-            return self._json({"ok": not engine.DEMO})
+            self._json({"ok": True})
+            threading.Timer(0.3, quit_event.set).start()
+            return
+        if self.path == "/api/model/select":
+            model = data.get("model", "")
+            if model not in {m["id"] for m in engine.models()}:
+                return self._json({"error": "unknown_model"}, 404)
+            try:
+                engine.activate_model(model)
+                return self._json({"ok": True})
+            except Exception as e:  # noqa: BLE001
+                return self._json({"error": str(e)}, 500)
         if self.path == "/api/help":
             webbrowser.open(DONATE_URL)
             return self._json({"ok": True})
@@ -213,14 +222,15 @@ class Handler(BaseHTTPRequestHandler):
             messages = data.get("messages", [])
             if "vision" not in caps:
                 messages = [{k: v for k, v in m.items() if k != "images"} for m in messages]
-            body = {"model": model, "messages": messages, "stream": True}
+            body = {"model": model, "messages": messages, "stream": True, "keep_alive": -1}
             if "think" in caps:
                 body["think"] = bool(data.get("think"))
             req = urllib.request.Request(engine.BASE + "/api/chat", data=json.dumps(body).encode(),
                                          headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=600) as resp:
-                for line in resp:
-                    chunk(line)
+            with engine.model_session(model):
+                with urllib.request.urlopen(req, timeout=600) as resp:
+                    for line in resp:
+                        chunk(line)
         except OSError as e:
             if isinstance(e, (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)):
                 raise
@@ -243,16 +253,25 @@ class Server(ThreadingHTTPServer):
 DEFAULT_PORT = 28765
 
 
-def start():
-    env = os.environ.get("LOCALAI_PORT")
+def running_url():
+    """Возвращает адрес уже работающего экземпляра LocalAI на ожидаемом порту."""
+    port = int(os.environ.get("LOCALAI_PORT") or DEFAULT_PORT)
+    url = f"http://127.0.0.1:{port}/"
     try:
-        srv = Server(("127.0.0.1", int(env) if env else DEFAULT_PORT), Handler)
-    except OSError:   # порт занят (второй экземпляр или чужая программа) — любой свободный
-        if env:
-            raise
-        srv = Server(("127.0.0.1", 0), Handler)
+        with urllib.request.urlopen(url, timeout=1.5) as resp:
+            page = resp.read().decode("utf-8", "replace")
+        if '<title>Local AI</title>' in page and '<meta name="token" content="' in page:
+            return url
+    except Exception:
+        pass
+    return None
+
+
+def start():
+    port = int(os.environ.get("LOCALAI_PORT") or DEFAULT_PORT)
+    srv = Server(("127.0.0.1", port), Handler)
     srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     threading.Thread(target=get_hw, daemon=True).start()
     threading.Thread(target=engine.wake, daemon=True).start()
-    return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}//

@@ -10,6 +10,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from contextlib import contextmanager
 
 BASE = "http://127.0.0.1:11434"
 SETUP_URL = "https://ollama.com/download/OllamaSetup.exe"
@@ -30,6 +31,8 @@ UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
 _demo = {"engine": False, "models": [], "version": "0.40.0", "latest": "0.40.13", "fresh": set(), "models_dir": ""}
 _show_cache = {}
 _shutting = False
+_model_lock = threading.RLock()
+_active_model = None
 
 
 # ---------- настройки и папки ----------
@@ -428,6 +431,49 @@ def loaded(name):
     except Exception:
         return False
     return any(name in (p.get("name"), p.get("model")) for p in ps)
+
+
+def _model_keep_alive(name, keep_alive):
+    body = {"model": name, "prompt": "", "stream": False, "keep_alive": keep_alive}
+    req = urllib.request.Request(BASE + "/api/generate", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=1800) as resp:
+        return json.load(resp)
+
+
+def _activate_model_locked(name):
+    global _active_model
+    if DEMO:
+        _active_model = name
+        return True
+    if _active_model == name and loaded(name):
+        return True
+    if _active_model and _active_model != name and loaded(_active_model):
+        _model_keep_alive(_active_model, 0)
+    _active_model = None
+    _model_keep_alive(name, -1)
+    _active_model = name
+    return True
+
+
+def activate_model(name):
+    """Загружает выбранную модель и удерживает её в памяти до переключения или остановки Ollama."""
+    if not name:
+        raise ValueError("unknown_model")
+    if not DEMO and not ensure_running():
+        raise RuntimeError("engine_not_running")
+    with _model_lock:
+        return _activate_model_locked(name)
+
+
+@contextmanager
+def model_session(name):
+    """Не позволяет переключить/выгрузить модель во время активного ответа."""
+    if not DEMO and not ensure_running():
+        raise RuntimeError("engine_not_running")
+    with _model_lock:
+        _activate_model_locked(name)
+        yield
 
 
 def model_info(name):
