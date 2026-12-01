@@ -66,20 +66,46 @@ def _write_chat_locked(chat):
     os.makedirs(CHATS_DIR, exist_ok=True)
     chat["updated_at"] = time.time()
     path = _chat_file(chat.get("id"))
-    temp = path + ".tmp"
-    with open(temp, "w", encoding="utf-8") as f:
-        json.dump(chat, f, ensure_ascii=False, separators=(",", ":"))
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(temp, path)
+    # Уникальный временный файл: не пересекается с остатками прошлой записи.
+    temp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    try:
+        with open(temp, "w", encoding="utf-8") as f:
+            json.dump(chat, f, ensure_ascii=False, separators=(",", ":"))
+            f.flush()
+            os.fsync(f.fileno())
+        # На Windows файл истории иногда кратковременно занят антивирусом или
+        # читателем. Повторяем замену, не оставляя запись в полусостоянии.
+        for attempt in range(5):
+            try:
+                os.replace(temp, path)
+                return
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
+    finally:
+        try:
+            os.remove(temp)
+        except FileNotFoundError:
+            pass
 
 
 def _read_chat(chat_id):
     try:
-        with open(_chat_file(chat_id), encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
+        path = _chat_file(chat_id)
+    except ValueError:
         return None
+    # Пока идёт генерация, память сервера — актуальный источник ответа.
+    # Чтение и замена JSON используют одну блокировку.
+    with _chat_lock:
+        task = _chat_tasks.get(chat_id)
+        if task:
+            return json.loads(json.dumps(task["chat"], ensure_ascii=False))
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return None
 
 
 def _list_chats():
@@ -97,8 +123,11 @@ def _list_chats():
         if generation.get("state") in ("queued", "loading", "running") and chat_id not in _chat_tasks:
             generation["state"] = "interrupted"
             generation["error"] = "server_restarted"
-            with _chat_lock:
-                _write_chat_locked(chat)
+            try:
+                with _chat_lock:
+                    _write_chat_locked(chat)
+            except OSError:
+                pass
         result.append(chat)
     result.sort(key=lambda c: c.get("updated_at", 0), reverse=True)
     return result
@@ -115,13 +144,21 @@ def _save_user_chat(chat):
     with _chat_lock:
         if chat_id in _chat_tasks:
             return False
-        _write_chat_locked(chat)
+        try:
+            _write_chat_locked(chat)
+        except OSError:
+            return False
     return True
 
 
 def _task_save(task):
     with _chat_lock:
-        _write_chat_locked(task["chat"])
+        try:
+            _write_chat_locked(task["chat"])
+            return True
+        except OSError:
+            # Сбой диска не должен останавливать получение токенов от Ollama.
+            return False
 
 
 def _task_status(task, state, error=None):
@@ -132,7 +169,11 @@ def _task_status(task, state, error=None):
             "error": error or "",
             "speed": task.get("speed", 0),
         }
-        _write_chat_locked(task["chat"])
+        try:
+            _write_chat_locked(task["chat"])
+            return True
+        except OSError:
+            return False
 
 
 def _stop_chat(chat_id):
@@ -185,7 +226,8 @@ def _run_chat_task(task, data):
                     if task["stop"].is_set():
                         terminal = "stopped"
                         break
-                    reply["thinking"] = reply.get("thinking", "") + word + " "
+                    with _chat_lock:
+                        reply["thinking"] = reply.get("thinking", "") + word + " "
                     save_if_due()
                     time.sleep(0.12)
             demo_text = "Это демо-режим: ответ имитирован. Markdown работает: print('hello')"
@@ -194,7 +236,8 @@ def _run_chat_task(task, data):
                     if task["stop"].is_set():
                         terminal = "stopped"
                         break
-                    reply["content"] = reply.get("content", "") + demo_text[i:i + 4]
+                    with _chat_lock:
+                        reply["content"] = reply.get("content", "") + demo_text[i:i + 4]
                     save_if_due()
                     time.sleep(0.03)
         else:
@@ -234,10 +277,11 @@ def _run_chat_task(task, data):
                             if item.get("error"):
                                 raise RuntimeError(item["error"])
                             msg = item.get("message") or {}
-                            if msg.get("content"):
-                                reply["content"] = reply.get("content", "") + msg["content"]
-                            if msg.get("thinking"):
-                                reply["thinking"] = reply.get("thinking", "") + msg["thinking"]
+                            with _chat_lock:
+                                if msg.get("content"):
+                                    reply["content"] = reply.get("content", "") + msg["content"]
+                                if msg.get("thinking"):
+                                    reply["thinking"] = reply.get("thinking", "") + msg["thinking"]
                             if item.get("done") and item.get("eval_count") and item.get("eval_duration"):
                                 task["speed"] = item["eval_count"] / (item["eval_duration"] / 1e9)
                             save_if_due()
@@ -277,7 +321,12 @@ def _start_chat(data):
         if any(t["thread"].is_alive() for t in _chat_tasks.values()):
             return {"error": "generation_busy"}, 409
         chat["generation"] = {"state": "queued", "model": model, "error": ""}
-        _write_chat_locked(chat)
+        try:
+            _write_chat_locked(chat)
+        except OSError:
+            # Запускаем ответ даже при временной блокировке файла: дальше история
+            # будет сохраняться повторно, а состояние доступно из памяти сервера.
+            pass
         thread = threading.Thread(target=_run_chat_task, args=(task, data), daemon=True)
         task["thread"] = thread
         _chat_tasks[chat_id] = task
