@@ -49,9 +49,245 @@ def build_state(refresh=False):
     }
 
 
+# История чатов и генерация принадлежат серверу, а не вкладке браузера.
+CHATS_DIR = os.path.join(engine.DATA_DIR, "chats")
+_chat_lock = threading.RLock()
+_chat_tasks = {}
+
+
+def _chat_file(chat_id):
+    chat_id = str(chat_id or "")
+    if not chat_id or len(chat_id) > 80 or not all(c.isalnum() or c in "-_" for c in chat_id):
+        raise ValueError("bad_chat_id")
+    return os.path.join(CHATS_DIR, chat_id + ".json")
+
+
+def _write_chat_locked(chat):
+    os.makedirs(CHATS_DIR, exist_ok=True)
+    chat["updated_at"] = time.time()
+    path = _chat_file(chat.get("id"))
+    temp = path + ".tmp"
+    with open(temp, "w", encoding="utf-8") as f:
+        json.dump(chat, f, ensure_ascii=False, separators=(",", ":"))
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(temp, path)
+
+
+def _read_chat(chat_id):
+    try:
+        with open(_chat_file(chat_id), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def _list_chats():
+    result = []
+    try:
+        names = [n for n in os.listdir(CHATS_DIR) if n.endswith(".json")]
+    except OSError:
+        return result
+    for name in names:
+        chat_id = name[:-5]
+        chat = _read_chat(chat_id)
+        if not isinstance(chat, dict):
+            continue
+        generation = chat.get("generation") or {}
+        if generation.get("state") in ("queued", "loading", "running") and chat_id not in _chat_tasks:
+            generation["state"] = "interrupted"
+            generation["error"] = "server_restarted"
+            with _chat_lock:
+                _write_chat_locked(chat)
+        result.append(chat)
+    result.sort(key=lambda c: c.get("updated_at", 0), reverse=True)
+    return result
+
+
+def _save_user_chat(chat):
+    if not isinstance(chat, dict) or not isinstance(chat.get("messages"), list):
+        return False
+    chat_id = str(chat.get("id") or "")
+    try:
+        _chat_file(chat_id)
+    except ValueError:
+        return False
+    with _chat_lock:
+        if chat_id in _chat_tasks:
+            return False
+        _write_chat_locked(chat)
+    return True
+
+
+def _task_save(task):
+    with _chat_lock:
+        _write_chat_locked(task["chat"])
+
+
+def _task_status(task, state, error=None):
+    with _chat_lock:
+        task["chat"]["generation"] = {
+            "state": state,
+            "model": task["model"],
+            "error": error or "",
+            "speed": task.get("speed", 0),
+        }
+        _write_chat_locked(task["chat"])
+
+
+def _stop_chat(chat_id):
+    with _chat_lock:
+        task = _chat_tasks.get(chat_id)
+        if not task:
+            return False
+        task["stop"].set()
+        response = task.get("response")
+    if response:
+        try:
+            response.close()
+        except Exception:
+            pass
+    return True
+
+
+def _stop_all_chats():
+    with _chat_lock:
+        tasks = list(_chat_tasks.items())
+    for chat_id, _ in tasks:
+        _stop_chat(chat_id)
+    for _, task in tasks:
+        task["thread"].join(timeout=5)
+
+
+def _run_chat_task(task, data):
+    chat = task["chat"]
+    messages = list(data.get("messages") or [])
+    reply = chat["messages"][-1]
+    model = task["model"]
+    error = ""
+    terminal = "done"
+    last_save = time.monotonic()
+
+    def save_if_due(force=False):
+        nonlocal last_save
+        now = time.monotonic()
+        if force or now - last_save >= 0.75:
+            _task_save(task)
+            last_save = now
+
+    try:
+        if engine.DEMO:
+            _task_status(task, "loading")
+            time.sleep(1.0)
+            _task_status(task, "running")
+            if data.get("think"):
+                for word in "Пользователь спрашивает… Подумаю, как ответить коротко. / Thinking it over…".split(" "):
+                    if task["stop"].is_set():
+                        terminal = "stopped"
+                        break
+                    reply["thinking"] = reply.get("thinking", "") + word + " "
+                    save_if_due()
+                    time.sleep(0.12)
+            demo_text = "Это демо-режим: ответ имитирован. Markdown работает: print('hello')"
+            if terminal != "stopped":
+                for i in range(0, len(demo_text), 4):
+                    if task["stop"].is_set():
+                        terminal = "stopped"
+                        break
+                    reply["content"] = reply.get("content", "") + demo_text[i:i + 4]
+                    save_if_due()
+                    time.sleep(0.03)
+        else:
+            if not engine.loaded(model):
+                _task_status(task, "loading")
+            if not engine.ensure_running():
+                raise RuntimeError("engine_not_running")
+            caps = engine.caps(model)
+            reply_language = data.get("reply_lang")
+            language_prompt = {
+                "ru": "Отвечай пользователю на русском языке. Если он явно просит другой язык, выполни эту просьбу.",
+                "en": "Reply to the user in English. If they explicitly request another language, follow that request.",
+            }.get(reply_language)
+            if language_prompt:
+                messages.insert(0, {"role": "system", "content": language_prompt})
+            if "vision" not in caps:
+                messages = [{k: v for k, v in m.items() if k != "images"} for m in messages]
+            body = {"model": model, "messages": messages, "stream": True, "keep_alive": -1}
+            if "think" in caps:
+                body["think"] = bool(data.get("think"))
+            req = urllib.request.Request(engine.BASE + "/api/chat", data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json"})
+            with engine.model_session(model):
+                if task["stop"].is_set():
+                    terminal = "stopped"
+                else:
+                    _task_status(task, "running")
+                    with urllib.request.urlopen(req, timeout=600) as resp:
+                        task["response"] = resp
+                        for line in resp:
+                            if task["stop"].is_set():
+                                terminal = "stopped"
+                                break
+                            if not line.strip():
+                                continue
+                            item = json.loads(line)
+                            if item.get("error"):
+                                raise RuntimeError(item["error"])
+                            msg = item.get("message") or {}
+                            if msg.get("content"):
+                                reply["content"] = reply.get("content", "") + msg["content"]
+                            if msg.get("thinking"):
+                                reply["thinking"] = reply.get("thinking", "") + msg["thinking"]
+                            if item.get("done") and item.get("eval_count") and item.get("eval_duration"):
+                                task["speed"] = item["eval_count"] / (item["eval_duration"] / 1e9)
+                            save_if_due()
+                        task["response"] = None
+    except Exception as e:  # noqa: BLE001
+        if task["stop"].is_set():
+            terminal = "stopped"
+        else:
+            terminal = "error"
+            error = str(e)
+            reply["error"] = error
+    finally:
+        task["response"] = None
+        _task_status(task, terminal, error)
+        with _chat_lock:
+            _chat_tasks.pop(chat.get("id"), None)
+
+
+def _start_chat(data):
+    model = str(data.get("model") or "")
+    chat = data.get("chat")
+    messages = data.get("messages")
+    if not model or not isinstance(chat, dict) or not isinstance(chat.get("messages"), list) or not isinstance(messages, list):
+        return {"error": "bad_request"}, 400
+    chat = json.loads(json.dumps(chat, ensure_ascii=False))
+    chat_id = str(chat.get("id") or "")
+    try:
+        _chat_file(chat_id)
+    except ValueError:
+        return {"error": "bad_chat_id"}, 400
+    if not chat["messages"] or chat["messages"][-1].get("role") != "assistant":
+        return {"error": "missing_reply_placeholder"}, 400
+    if not engine.DEMO and model not in {m["id"] for m in engine.models()}:
+        return {"error": "unknown_model"}, 404
+    task = {"chat": chat, "model": model, "stop": threading.Event(), "response": None}
+    with _chat_lock:
+        if any(t["thread"].is_alive() for t in _chat_tasks.values()):
+            return {"error": "generation_busy"}, 409
+        chat["generation"] = {"state": "queued", "model": model, "error": ""}
+        _write_chat_locked(chat)
+        thread = threading.Thread(target=_run_chat_task, args=(task, data), daemon=True)
+        task["thread"] = thread
+        _chat_tasks[chat_id] = task
+        thread.start()
+    return {"ok": True, "state": "queued"}, 202
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "LocalAI"
-    # HTTP/1.1: поток чата идёт chunked — WebView2/антивирус не ждут конца соединения, чтобы показать ответ.
+    # HTTP/1.1 для JSON API и раздачи файлов интерфейса.
     protocol_version = "HTTP/1.1"
 
     def log_message(self, *a):
@@ -94,6 +330,16 @@ class Handler(BaseHTTPRequestHandler):
         path, _, query = self.path.partition("?")
         if path == "/api/state":
             return self._json(build_state("refresh" in query))
+        if path == "/api/chats":
+            return self._json({"chats": _list_chats()})
+        if path == "/api/chat/state":
+            chat_id = urllib.parse.parse_qs(query).get("id", [""])[0]
+            chat = _read_chat(chat_id)
+            if not chat:
+                return self._json({"error": "chat_not_found"}, 404)
+            reply = chat.get("messages", [])[-1] if chat.get("messages") else None
+            return self._json({"id": chat_id, "reply": reply,
+                               "generation": chat.get("generation") or {"state": "done"}})
         if path == "/api/model":
             name = urllib.parse.parse_qs(query).get("name", [""])[0]
             info = engine.model_info(name)
@@ -158,6 +404,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/uninstall":
             return self._json({"started": engine.start_uninstall(data.get("parts") or [])})
         if self.path == "/api/quit":
+            _stop_all_chats()
             self._json({"ok": True})
             threading.Timer(0.3, quit_event.set).start()
             return
@@ -173,77 +420,26 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/help":
             webbrowser.open(DONATE_URL)
             return self._json({"ok": True})
+        if self.path == "/api/chats/save":
+            return self._json({"ok": _save_user_chat(data.get("chat"))})
+        if self.path == "/api/chats/delete":
+            chat_id = str(data.get("chat_id") or "")
+            if not chat_id:
+                return self._json({"error": "bad_chat_id"}, 400)
+            if _stop_chat(chat_id):
+                return self._json({"error": "generation_running"}, 409)
+            try:
+                os.remove(_chat_file(chat_id))
+            except FileNotFoundError:
+                pass
+            return self._json({"ok": True})
+        if self.path == "/api/chat/stop":
+            return self._json({"ok": _stop_chat(str(data.get("chat_id") or ""))})
         if self.path == "/api/chat":
-            return self._chat(data)
+            result, code = _start_chat(data)
+            return self._json(result, code)
         self._send(404, b"not found", "text/plain")
 
-    def _chat(self, data):
-        model = data.get("model", "")
-        self.send_response(200)
-        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Transfer-Encoding", "chunked")
-        self.end_headers()
-
-        def chunk(b):
-            self.wfile.write(b"%x\r\n%s\r\n" % (len(b), b))
-            self.wfile.flush()
-
-        def emit(obj):
-            chunk(json.dumps(obj, ensure_ascii=False).encode() + b"\n")
-
-        try:
-            self._chat_stream(data, model, chunk, emit)
-            chunk(b"")  # конец chunked-ответа
-        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
-            self.close_connection = True
-
-    def _chat_stream(self, data, model, chunk, emit):
-        try:
-            if engine.DEMO:
-                emit({"status": "loading"})
-                time.sleep(1.5)
-                if data.get("think"):
-                    for w in "Пользователь спрашивает… Подумаю, как ответить коротко. / Thinking it over…".split(" "):
-                        emit({"message": {"content": "", "thinking": w + " "}})
-                        time.sleep(0.12)
-                text = "Это демо-режим: ответ имитирован. / Demo mode: this reply is simulated. **Markdown** works:\n\n```python\nprint('hello')\n```"
-                for i in range(0, len(text), 4):
-                    emit({"message": {"content": text[i:i + 4]}})
-                    time.sleep(0.03)
-                return emit({"done": True, "eval_count": len(text) // 4, "eval_duration": int(len(text) / 4 * 0.03e9)})
-            # Первый вопрос после запуска ждёт загрузки модели в память (иногда десятки секунд) — сообщаем сразу.
-            if not engine.loaded(model):
-                emit({"status": "loading"})
-            if not engine.ensure_running():
-                return emit({"error": "engine_not_running"})
-            caps = engine.caps(model)
-            messages = data.get("messages", [])
-            reply_language = data.get("reply_lang")
-            language_prompt = {
-                "ru": "Отвечай пользователю на русском языке. Если он явно просит другой язык, выполни эту просьбу.",
-                "en": "Reply to the user in English. If they explicitly request another language, follow that request.",
-            }.get(reply_language)
-            if language_prompt:
-                messages.insert(0, {"role": "system", "content": language_prompt})
-            if "vision" not in caps:
-                messages = [{k: v for k, v in m.items() if k != "images"} for m in messages]
-            body = {"model": model, "messages": messages, "stream": True, "keep_alive": -1}
-            if "think" in caps:
-                body["think"] = bool(data.get("think"))
-            req = urllib.request.Request(engine.BASE + "/api/chat", data=json.dumps(body).encode(),
-                                         headers={"Content-Type": "application/json"})
-            with engine.model_session(model):
-                with urllib.request.urlopen(req, timeout=600) as resp:
-                    for line in resp:
-                        chunk(line)
-        except OSError as e:
-            if isinstance(e, (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)):
-                raise
-            emit({"error": str(e)})
-        except Exception as e:  # noqa: BLE001
-            emit({"error": str(e)})
 
 
 class Server(ThreadingHTTPServer):

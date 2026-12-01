@@ -22,7 +22,7 @@ const S = {
   streaming: null, job: null, poll: null, jobTried: null,
   upd: null, updBusy: false, pending: [], pendingFiles: [],
   stat: null, statFor: null, speed: store.get('speed', {}), pcBusy: false,
-  pathEdit: null, pathErr: '', pathBusy: false,
+  pathEdit: null, pathErr: '', pathBusy: false, modelState: 'unknown',
 };
 
 const t = (k, v = {}) => (I18N[S.lang][k] ?? I18N.ru[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
@@ -38,10 +38,15 @@ const fmtNum = (n) => Number(n).toLocaleString(S.lang === 'ru' ? 'ru-RU' : 'en-U
 const capsOf = (id) => S.st?.installed.find((m) => m.id === id)?.caps || modelById(id)?.caps || [];
 function warmModel(id) {
   if (!id) return;
+  S.modelState = 'loading'; renderModelState();
   api('/api/model/select', { model: id }).then(async (r) => {
     const data = await r.json();
-    if (!r.ok || !data.ok) console.error('LocalAI model load:', data.error || r.statusText);
-  }).catch((e) => console.error('LocalAI model load:', e));
+    if (!r.ok || !data.ok) throw new Error(data.error || r.statusText);
+    if (S.model === id) S.modelState = 'ready';
+  }).catch((e) => {
+    console.error('LocalAI model load:', e);
+    if (S.model === id) S.modelState = 'error';
+  }).finally(() => renderModelState());
 }
 
 /* ---------- значки возможностей ---------- */
@@ -76,6 +81,7 @@ function applyLang() {
   $('#replyLang').title = t('replyLangTip');
   $('#replyLang').setAttribute('aria-label', t('replyLangTip'));
   $('#input').placeholder = t('placeholder');
+  renderModelState();
   render();
 }
 function applyTheme() { document.documentElement.dataset.theme = S.theme; }
@@ -83,6 +89,7 @@ function show(view) {
   S.view = view;
   ['scan', 'welcome', 'install', 'chat'].forEach((v) => { $('#v-' + v).hidden = v !== view; });
   $('#modelChip').hidden = view !== 'chat';
+  renderModelState();
 }
 function render() {
   if (!S.st) return;
@@ -189,7 +196,7 @@ async function applyPath(kind, path) {
       if (r === null) return;
       move = r;
     }
-    if (S.streaming) S.streaming.abort();
+    if (S.streaming) await stopGeneration(true);
     const r = await (await api('/api/paths', { kind, path: chk.path, move })).json();
     if (!r.ok) throw new Error(r.error);
     S.pathEdit = null;
@@ -431,7 +438,7 @@ async function updateModel(id) {
   startUpdate(id);
 }
 async function startUpdate(model) {
-  if (S.streaming) S.streaming.abort();
+  if (S.streaming) await stopGeneration(true);
   $('#aboutModal').hidden = true;
   const r = await (await api('/api/update', model ? { model } : {})).json();
   if (r.error) return;
@@ -469,7 +476,7 @@ async function uninstallAll() {
   const parts = picked($('#cExtra'));
   const text = t('uSureText', { list: parts.map((p) => t('uL_' + p)).join(', ') }) + (parts.includes('app') ? ' ' + t('uSureApp') : '');
   if (!(await confirmDlg(t('uSureTitle'), text, { yes: t('uYes'), no: t('cancel'), danger: true }))) return;
-  if (S.streaming) S.streaming.abort();
+  if (S.streaming) await stopGeneration(true);
   const r = await (await api('/api/uninstall', { parts })).json();
   if (!r.started) return;
   $('#pcModal').hidden = true;
@@ -583,7 +590,7 @@ function renderTools(caps) {
 
 /* ---------- чат ---------- */
 const curChat = () => S.chats.find((c) => c.id === S.chat);
-const saveChats = () => {
+const saveChats = (persist = true) => {
   const list = S.chats.slice(0, 50);
   if (!store.set('chats', list)) {
     // Картинки и файлы тяжёлые: при переполнении хранилища убираем их сначала из других чатов, потом отовсюду.
@@ -595,7 +602,123 @@ const saveChats = () => {
     if (!store.set('chats', list.map((c) => (c.id === S.chat ? c : strip(c))))) store.set('chats', list.map(strip));
   }
   store.set('chat', S.chat);
+  const c = curChat();
+  if (persist && c && !S.streaming) api('/api/chats/save', { chat: c }).catch(() => {});
 };
+
+function restoreChats() {
+  const localChats = Array.isArray(S.chats) ? S.chats : [];
+  return getJSON('/api/chats').then(async (saved) => {
+    const remoteChats = Array.isArray(saved.chats) ? saved.chats : [];
+    const remoteIds = new Set(remoteChats.map((c) => c.id));
+    const missing = localChats.filter((c) => c && c.id && !remoteIds.has(c.id));
+    S.chats = remoteChats.concat(missing);
+    for (const chat of missing) await api('/api/chats/save', { chat }).catch(() => {});
+    for (const chat of S.chats) {
+      if (chat.generation?.state === 'interrupted') {
+        const reply = chat.messages?.[chat.messages.length - 1];
+        if (reply?.role === 'assistant' && !reply.error) reply.error = t('generationInterrupted');
+      }
+    }
+    store.set('chats', S.chats);
+    if (!S.chats.some((c) => c.id === S.chat)) S.chat = S.chats[0]?.id || null;
+    const active = S.chats.find((c) => ['queued', 'loading', 'running'].includes(c.generation?.state));
+    if (active) {
+      S.chat = active.id;
+      if (active.generation.model) {
+        S.model = active.generation.model;
+        store.set('model', S.model);
+      }
+    }
+  });
+}
+
+function paintGeneration(chatId, live) {
+  if (S.chat !== chatId) return;
+  const chat = curChat();
+  const reply = chat?.messages?.[chat.messages.length - 1];
+  if (!reply || reply.role !== 'assistant') return;
+  const box = $('#messages');
+  let bubble = box.querySelector('.msg.ai:last-child .bubble');
+  if (!bubble) {
+    renderMessages();
+    bubble = box.querySelector('.msg.ai:last-child .bubble');
+  }
+  if (!bubble) return;
+  const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  bubble.innerHTML = bubbleInner(reply, live);
+  if (near) box.scrollTop = box.scrollHeight;
+}
+
+async function watchGeneration(chatId, model) {
+  const marker = { chatId, model };
+  S.streaming = marker;
+  setSendMode(true);
+  for (;;) {
+    if (S.streaming !== marker) return;
+    let snapshot;
+    try {
+      snapshot = await getJSON('/api/chat/state?id=' + encodeURIComponent(chatId));
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      continue;
+    }
+    if (!snapshot.id) break;
+    const i = S.chats.findIndex((c) => c.id === chatId);
+    if (i < 0) break;
+    const chat = S.chats[i];
+    const state = snapshot.generation?.state || 'done';
+    const reply = chat.messages?.[chat.messages.length - 1];
+    if (reply?.role === 'assistant' && snapshot.reply) Object.assign(reply, snapshot.reply);
+    chat.generation = snapshot.generation || { state: 'done' };
+    if (reply?.role === 'assistant') {
+      if (['queued', 'loading'].includes(state)) reply.status = 'loading';
+      else if (state === 'running') reply.status = 'running';
+      else delete reply.status;
+      if (state === 'interrupted' && !reply.error) reply.error = t('generationInterrupted');
+    }
+    if (snapshot.generation?.speed > 0) {
+      S.speed[model] = snapshot.generation.speed;
+      store.set('speed', S.speed);
+    }
+    if (['queued', 'loading'].includes(state)) S.modelState = 'loading';
+    else if (['running', 'done', 'stopped'].includes(state)) S.modelState = 'ready';
+    else if (state === 'error') S.modelState = 'error';
+    renderModelState();
+    store.set('chats', S.chats);
+    const active = ['queued', 'loading', 'running'].includes(state);
+    paintGeneration(chatId, active);
+    if (!active) break;
+    await new Promise((resolve) => setTimeout(resolve, 600));
+  }
+  if (S.streaming !== marker) return;
+  S.streaming = null;
+  setSendMode(false);
+  if (S.chat === chatId) renderMessages();
+  saveChats();
+  if (S.model === model) loadStats();
+}
+
+async function stopGeneration(wait = false) {
+  const active = S.streaming;
+  if (!active) return;
+  await api('/api/chat/stop', { chat_id: active.chatId }).catch(() => {});
+  if (wait) {
+    const deadline = Date.now() + 20000;
+    while (S.streaming === active && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+  }
+}
+
+function renderModelState() {
+  const el = $('#modelState');
+  if (!el) return;
+  el.hidden = S.view !== 'chat' || !['loading', 'ready', 'error'].includes(S.modelState);
+  el.textContent = S.modelState === 'loading' ? t('modelLoading')
+    : S.modelState === 'ready' ? t('modelReady') : S.modelState === 'error' ? t('modelLoadError') : '';
+}
+
 function newChat() {
   const c = curChat();
   if (c && !c.messages.length) return;
@@ -624,6 +747,7 @@ function renderChat() {
   $('#chatList').querySelectorAll('[data-del]').forEach((b) => {
     b.onclick = (e) => {
       e.stopPropagation(); if (S.streaming) return;
+      api('/api/chats/delete', { chat_id: b.dataset.del }).catch(() => {});
       S.chats = S.chats.filter((c) => c.id !== b.dataset.del);
       if (S.chat === b.dataset.del) S.chat = null;
       if (!S.chats.length) newChat(); else if (!S.chat) S.chat = S.chats[0].id;
@@ -707,54 +831,35 @@ async function send(text) {
   c.messages.push(msg);
   if (c.messages.length === 1) c.title = (text || files[0]?.name || t('imageMsg')).slice(0, 40);
   S.pending = []; S.pendingFiles = []; renderAttach();
-  const reply = { role: 'assistant', content: '', thinking: '' };
-  c.messages.push(reply);
-  const ctrl = new AbortController(), model = S.model;
-  S.streaming = ctrl; setSendMode(true);
+  c.messages.push({ role: 'assistant', content: '', thinking: '' });
+  const model = S.model;
+  S.streaming = { chatId: c.id, model, starting: true };
+  setSendMode(true);
   $('#input').value = ''; autosize();
   popFrom = c.messages.length - 2; renderChat(); popFrom = Infinity;
-  const history = c.messages.slice(0, -1).map((m) => (m.images ? { role: m.role, content: withFiles(m), images: m.images } : { role: m.role, content: withFiles(m) }));
-  // Перерисовка по таймеру, а не requestAnimationFrame: rAF замирает, если WebView2 считает окно перекрытым.
-  let frame = 0;
-  const paint = () => { frame = 0; const box = $('#messages'); const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-    const bub = box.querySelector('.msg.ai:last-child .bubble');
-    if (bub) {
-      bub.innerHTML = bubbleInner(reply, true);
-      if (!reply.content && !reply.error) bub.style.setProperty('--ph', `-${Date.now() % 3600}ms`); else bub.style.removeProperty('--ph');
-    }
-    if (near) box.scrollTop = box.scrollHeight; };
+  const history = c.messages.slice(0, -1).map((m) => (m.images
+    ? { role: m.role, content: withFiles(m), images: m.images }
+    : { role: m.role, content: withFiles(m) }));
+  // Сразу сохраняем вопрос и пустой ответ в браузере; сервер сохранит их до начала генерации.
+  saveChats(false);
   try {
-    const resp = await api('/api/chat', { model, messages: history, think: S.think, reply_lang: S.replyLang }, ctrl.signal);
-    const reader = resp.body.getReader(), dec = new TextDecoder();
-    let buf = '';
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buf += dec.decode(value, { stream: true });
-      let i;
-      while ((i = buf.indexOf('\n')) >= 0) {
-        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
-        if (!line) continue;
-        const o = JSON.parse(line);
-        if (o.error) { reply.error = o.error === 'engine_not_running' ? t('engineDown') : `${t('chatError')}: ${o.error}`; }
-        if (o.status) reply.status = o.status;
-        const mm = o.message || {};
-        if (mm.content) reply.content += mm.content;
-        if (mm.thinking) reply.thinking += mm.thinking;
-        // Последняя строка потока Ollama: eval_count токенов за eval_duration наносекунд.
-        if (o.done && o.eval_count && o.eval_duration) { S.speed[model] = o.eval_count / (o.eval_duration / 1e9); store.set('speed', S.speed); }
-        if (!frame) frame = setTimeout(paint, 40);
-      }
-    }
+    const response = await api('/api/chat', {
+      model, chat: c, messages: history, think: S.think, reply_lang: S.replyLang,
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || response.statusText);
+    await watchGeneration(c.id, model);
   } catch (e) {
-    if (e.name !== 'AbortError') reply.error = `${t('chatError')}: ${e.message}`;
+    const reply = c.messages[c.messages.length - 1];
+    if (reply?.role === 'assistant') {
+      const key = 'err_' + e.message.split(':')[0];
+      reply.error = I18N[S.lang][key] || `${t('chatError')}: ${e.message}`;
+    }
+    S.streaming = null;
+    setSendMode(false);
+    saveChats();
+    renderMessages();
   }
-  clearTimeout(frame);
-  delete reply.status;
-  S.streaming = null; setSendMode(false);
-  if (!reply.content && !reply.thinking && !reply.error) c.messages.pop();
-  saveChats(); renderChat();
-  if (S.model === model) loadStats();
 }
 function setSendMode(stop) {
   const b = $('#sendBtn');
@@ -766,7 +871,7 @@ function setSendMode(stop) {
 function autosize() { const el = $('#input'); el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 180) + 'px'; }
 
 /* ---------- события ---------- */
-$('#composer').onsubmit = (e) => { e.preventDefault(); if (S.streaming) S.streaming.abort(); else send($('#input').value); };
+$('#composer').onsubmit = (e) => { e.preventDefault(); if (S.streaming) stopGeneration(); else send($('#input').value); };
 $('#input').addEventListener('input', autosize);
 $('#input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!S.streaming) send($('#input').value); } });
 $('#compTools').onclick = (e) => {
@@ -835,12 +940,18 @@ async function boot() {
   applyTheme(); applyLang(); show('scan');
   setInterval(() => api('/api/ping').catch(() => {}), 4000);
   S.st = await getJSON('/api/state');
+  await restoreChats();
   $('#demoBadge').hidden = !S.st.demo;
   const job = await getJSON('/api/job');
   if (job && job.state === 'running') { S.job = job; return watchJob(); }
   if (installedIds().length) { ensureModel(); show('chat'); } else show('welcome');
   render();
-  if (installedIds().length) {
+  const active = S.chats.find((c) => ['queued', 'loading', 'running'].includes(c.generation?.state));
+  if (active) {
+    S.modelState = active.generation.state === 'running' ? 'ready' : 'loading';
+    renderModelState();
+    watchGeneration(active.id, active.generation.model || S.model);
+  } else if (installedIds().length) {
     warmModel(S.model);
     checkUpdates(false);
   }

@@ -332,3 +332,8 @@ details.think summary { cursor: pointer; font-weight: 600; }
 .dots::after { content: "..."; }
 .spinner { border-top-color: var(--text); }
 
+.model-state {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
