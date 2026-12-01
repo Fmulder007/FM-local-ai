@@ -103,7 +103,7 @@ def search(query="", page=1, refresh=False):
                 "downloads": "",
                 "tag_count": "",
                 "updated": "",
-                "cloud": "cloud" in card_text.lower(),
+                "cloud": False,
             })
         # Fallback for a future page layout without list-item cards.
         if not results:
@@ -180,7 +180,7 @@ def tags(model, refresh=False):
             context = context_match.group(1) if context_match else ""
             input_match = INPUT_IN_TEXT_RE.search(text)
             input_type = input_match.group(1) if input_match else ""
-            cloud = name.lower().endswith("cloud") or " cloud " in (" " + text.lower() + " ")
+            cloud = name.lower().endswith("cloud") or "$$" in text or " cloud " in (" " + text.lower() + " ")
             result.append({
                 "id": full,
                 "tag": name,

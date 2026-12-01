@@ -403,11 +403,13 @@ function renderModels() {
   if (l.busy) html += '<p class="muted small">' + t('libraryLoading') + '</p>';
   if (l.error) html += '<p class="err small">' + esc(l.error) + '</p>';
   if (!l.busy && !l.error && l.loaded && !l.results.length) html += '<p class="muted small">' + t('libraryEmpty') + '</p>';
-  html += l.results.map((item) => '<div class="mrow"><div class="info"><div class="t">' + esc(item.model)
-    + (item.cloud ? ' <span class="badge">' + t('libraryCloud') + '</span>' : '') + '</div>'
-    + '<div class="d">' + esc(item.summary || '') + '</div><div class="d">' + t('libraryDownloads') + ': ' + esc(item.downloads || '—')
-    + ' · ' + t('libraryTags') + ': ' + esc(item.tag_count || '—') + ' · ' + esc(item.updated || '') + '</div></div>'
-    + '<button class="btn sm" data-family="' + esc(item.model) + '" data-cloud="' + (item.cloud ? '1' : '0') + '">' + t('libraryVariants') + '</button></div>').join('');
+  html += l.results.map((item) => {
+    const metrics = [item.downloads ? t('libraryDownloads') + ': ' + item.downloads : '',
+      item.tag_count ? t('libraryTags') + ': ' + item.tag_count : '', item.updated || ''].filter(Boolean).join(' · ');
+    return '<div class="mrow"><div class="info"><div class="t">' + esc(item.model) + '</div>'
+      + '<div class="d">' + esc(item.summary || '') + '</div>' + (metrics ? '<div class="d">' + esc(metrics) + '</div>' : '') + '</div>'
+      + '<button class="btn sm" data-family="' + esc(item.model) + '">' + t('libraryVariants') + '</button></div>';
+  }).join('');
   if (l.nextPage && !l.busy) html += '<button class="btn wide" id="libraryMoreBtn">' + t('libraryMore') + '</button>';
   if (l.family) {
     html += '<div class="sect">' + t('libraryVariantsTitle', { name: l.family }) + '</div>';
