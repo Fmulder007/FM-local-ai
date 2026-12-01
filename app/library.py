@@ -12,23 +12,16 @@ UA = {"User-Agent": "LocalAI/1.0 (Ollama library browser)", "Accept": "text/html
 MODEL_RE = re.compile(
     r"^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)?(?::[A-Za-z0-9][A-Za-z0-9._-]*)?$"
 )
-SEARCH_CARD_RE = re.compile(r"(?s)<li x-test-model\b.*?</li>")
-SEARCH_TITLE_RE = re.compile(r"(?s)<span x-test-search-response-title>(.*?)</span>")
-SEARCH_DESC_RE = re.compile(r'(?s)<p class="max-w-lg[^"]*">(.*?)</p>')
-SEARCH_HREF_RE = re.compile(r'(?s)<a href="([^"]+)" class="group w-full">')
-PULL_COUNT_RE = re.compile(r"(?s)<span x-test-pull-count>(.*?)</span>")
-TAG_COUNT_RE = re.compile(r"(?s)<span x-test-tag-count>(.*?)</span>")
-UPDATED_RE = re.compile(r"(?s)<span x-test-updated>(.*?)</span>")
-NEXT_PAGE_RE = re.compile(r'hx-get="/search\?page=(\d+)[^"]*"')
-TAG_ROW_RE = re.compile(r'<div class="group px-4 py-3">')
-TAG_MODEL_ROW_RE = re.compile(r'(?s)<div class="hidden group px-4 py-3[^"]*">')
-TAG_COMMAND_RE = re.compile(r'(?s)<input class="command hidden" value="([^"]+:[^"]+)"')
-TAG_HREF_RE = re.compile(r'href="/([^"?#]+:[^"?#]+)"')
-TAG_SIZE_CONTEXT_RE = re.compile(
-    r'(?s)<p class="col-span-2 text-neutral-500 text-\[13px\]">([^<]+)</p>'
+# Ollama changes CSS classes and x-test attributes periodically. The only stable
+# identifiers we rely on are the official /library/<model> and /library/<model:tag> links.
+SEARCH_CARD_RE = re.compile(r"(?is)<li\b[^>]*>.*?</li>")
+LIBRARY_LINK_RE = re.compile(
+    r"""(?is)<a\b(?=[^>]*\bhref\s*=\s*["'](?:https?://ollama\.com)?/library/([^"'?#]+)[^"']*["'])[^>]*>(.*?)</a>"""
 )
-TAG_INPUT_RE = re.compile(r'(?s)<div class="col-span-2 text-neutral-500 text-\[13px\]\s*">\s*(.*?)\s*</div>')
-TAG_LATEST_RE = re.compile(r'(?s)rounded-full[^>]*>\s*latest\s*</span>')
+NEXT_PAGE_RE = re.compile(r'(?is)hx-get\s*=\s*["\']/search\?[^"\']*\bpage=(\d+)[^"\']*["\']')
+SIZE_IN_TEXT_RE = re.compile(r"([\d.,]+\s*(?:MB|GB|TB))", re.I)
+CONTEXT_IN_TEXT_RE = re.compile(r"(\d+(?:\.\d+)?K)\s+context(?:\s+window)?", re.I)
+INPUT_IN_TEXT_RE = re.compile(r"((?:Text|Image|Audio|Video)(?:\s*,\s*(?:Text|Image|Audio|Video))*\s+input)", re.I)
 SIZE_RE = re.compile(r"^\s*([\d.,]+)\s*(MB|GB|TB)\s*$", re.I)
 
 _cache = {}
@@ -88,23 +81,42 @@ def search(query="", page=1, refresh=False):
         path = "/search?" + params if page == 1 else "/search?" + urllib.parse.urlencode({"page": page, "q": query})
         body = _fetch(path)
         results = []
-        for card in SEARCH_CARD_RE.findall(body):
-            model = _clean(_first(SEARCH_TITLE_RE, card))
-            href = _first(SEARCH_HREF_RE, card)
-            summary = _clean(_first(SEARCH_DESC_RE, card))
+        seen = set()
+        # Prefer result cards so each model keeps its own description. Do not
+        # depend on x-test-* attributes or a specific CSS class/attribute order.
+        cards = SEARCH_CARD_RE.findall(body)
+        for card in cards:
+            links = LIBRARY_LINK_RE.findall(card)
+            if not links:
+                continue
+            href, anchor = links[0]
+            model = urllib.parse.unquote(href).strip("/")
+            if ":" in model or not valid_model_reference(model) or model in seen:
+                continue
+            seen.add(model)
             card_text = _clean(card)
-            if not model or not href:
-                continue
-            if not valid_model_reference(model):
-                continue
+            anchor_text = _clean(anchor)
+            summary = card_text.replace(anchor_text, "", 1).strip(" ·|—-")
             results.append({
                 "model": model,
-                "summary": summary,
-                "downloads": _clean(_first(PULL_COUNT_RE, card)),
-                "tag_count": _clean(_first(TAG_COUNT_RE, card)),
-                "updated": _clean(_first(UPDATED_RE, card)),
+                "summary": summary[:500],
+                "downloads": "",
+                "tag_count": "",
+                "updated": "",
                 "cloud": "cloud" in card_text.lower(),
             })
+        # Fallback for a future page layout without list-item cards.
+        if not results:
+            for href, anchor in LIBRARY_LINK_RE.findall(body):
+                model = urllib.parse.unquote(href).strip("/")
+                if ":" in model or not valid_model_reference(model) or model in seen:
+                    continue
+                seen.add(model)
+                anchor_text = _clean(anchor)
+                results.append({
+                    "model": model, "summary": anchor_text, "downloads": "",
+                    "tag_count": "", "updated": "", "cloud": "cloud" in anchor_text.lower(),
+                })
         next_page = 0
         for match in NEXT_PAGE_RE.findall(body):
             try:
@@ -150,27 +162,29 @@ def tags(model, refresh=False):
         path = "/library/" + urllib.parse.quote(model, safe="/") + "/tags"
         body = _fetch(path)
         prefix = model + ":"
-        rows = TAG_ROW_RE.split(body)
-        if len(rows) <= 1:
-            rows = TAG_MODEL_ROW_RE.split(body)
         result, seen = [], set()
-        for part in rows[1:]:
-            full = _tag_reference(part)
+        # Each downloadable variant is linked as /library/model:tag. Its
+        # visible link text contains the size, context window and input type.
+        for href, anchor in LIBRARY_LINK_RE.findall(body):
+            full = urllib.parse.unquote(href).strip("/")
             if not full.startswith(prefix):
                 continue
             name = full[len(prefix):]
             if not name or name in seen:
                 continue
             seen.add(name)
-            sizes = TAG_SIZE_CONTEXT_RE.findall(part)
-            size = _clean(sizes[0]) if sizes else ""
-            context = _clean(sizes[1]) if len(sizes) > 1 else ""
-            input_type = _clean(_first(TAG_INPUT_RE, part))
-            cloud = name.lower().endswith("cloud") or "$$$" in size
+            text = _clean(anchor)
+            size_match = SIZE_IN_TEXT_RE.search(text)
+            size = size_match.group(1).replace(" ", "") if size_match else ""
+            context_match = CONTEXT_IN_TEXT_RE.search(text)
+            context = context_match.group(1) if context_match else ""
+            input_match = INPUT_IN_TEXT_RE.search(text)
+            input_type = input_match.group(1) if input_match else ""
+            cloud = name.lower().endswith("cloud") or " cloud " in (" " + text.lower() + " ")
             result.append({
                 "id": full,
                 "tag": name,
-                "latest": name == "latest" or bool(TAG_LATEST_RE.search(part)),
+                "latest": name == "latest",
                 "size": size,
                 "size_gb": _size_gb(size),
                 "context": context,
