@@ -92,6 +92,7 @@ def search(query="", page=1, refresh=False):
             model = _clean(_first(SEARCH_TITLE_RE, card))
             href = _first(SEARCH_HREF_RE, card)
             summary = _clean(_first(SEARCH_DESC_RE, card))
+            card_text = _clean(card)
             if not model or not href:
                 continue
             if not valid_model_reference(model):
@@ -102,7 +103,7 @@ def search(query="", page=1, refresh=False):
                 "downloads": _clean(_first(PULL_COUNT_RE, card)),
                 "tag_count": _clean(_first(TAG_COUNT_RE, card)),
                 "updated": _clean(_first(UPDATED_RE, card)),
-                "cloud": "cloud" in (model + " " + summary).lower(),
+                "cloud": "cloud" in card_text.lower(),
             })
         next_page = 0
         for match in NEXT_PAGE_RE.findall(body):
