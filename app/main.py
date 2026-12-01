@@ -1,10 +1,9 @@
-"""Точка входа: поднимает локальный сервер и открывает окно (pywebview, запасной вариант — Edge/Chrome в app-режиме)."""
+"""Точка входа: поднимает локальный сервер и открывает LocalAI в обычном браузере."""
 import os
-import shutil
-import subprocess
 import sys
 import time
 import traceback
+import webbrowser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -17,64 +16,34 @@ def log(text):
         f.write(text + "\n")
 
 
-def browser_exe():
-    for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-              r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-              r"C:\Program Files\Google\Chrome\Application\chrome.exe"):
-        if os.path.exists(p):
-            return p
-    return shutil.which("msedge") or shutil.which("chrome")
-
-
-def run_fallback(url):
-    exe = browser_exe()
-    if not exe:
-        import webbrowser
-        webbrowser.open(url)
-    proc = exe and subprocess.Popen([exe, f"--app={url}", "--window-size=1100,760",
-                                     f"--user-data-dir={os.path.join(DATA_DIR, 'browser')}"])
+def run_browser(url):
+    """Открывает новую вкладку браузера и держит сервер, пока вкладка активна."""
     import server
-    start = time.time()
-    while True:  # выходим, когда окно закрыто и пинги прекратились, или страница попросила закрыться
+
+    if not webbrowser.open_new_tab(url):
+        raise RuntimeError("browser_open_failed")
+
+    started = time.time()
+    while True:
         if server.quit_event.wait(2):
-            if proc:
-                proc.terminate()
             return
-        t = server.last_ping["t"]
-        if (t and time.time() - t > 15) or (not t and time.time() - start > 60):
+        now = time.time()
+        last_ping = server.last_ping["t"]
+        # В фоновых вкладках браузеры замедляют таймеры. Даём три минуты без ping.
+        if last_ping and now - last_ping > 180:
             return
-
-
-class Api:
-    """Доступно странице как window.pywebview.api."""
-
-    def pick_folder(self, start=""):
-        import webview
-        kind = getattr(getattr(webview, "FileDialog", None), "FOLDER", None) or webview.FOLDER_DIALOG
-        res = webview.windows[0].create_file_dialog(kind, directory=start if os.path.isdir(start or "") else "")
-        return res[0] if res else None
+        if not last_ping and now - started > 60:
+            return
 
 
 def main():
     import engine
     import server
-    srv, url = server.start()
+    _, url = server.start()
     try:
-        try:
-            import webview
-            win = webview.create_window("Local AI", url, width=1120, height=760, min_size=(820, 560),
-                                        background_color="#0b0d14", js_api=Api(), text_select=True)
-
-            def close_on_quit():   # после полного удаления страница просит закрыть окно
-                server.quit_event.wait()
-                win.destroy()
-            # private_mode=False — иначе pywebview не сохраняет localStorage (чаты, тема, модель) между запусками.
-            webview.start(close_on_quit, private_mode=False, storage_path=os.path.join(DATA_DIR, "webview"))
-        except Exception:
-            log("webview failed, fallback to browser app mode:\n" + traceback.format_exc())
-            run_fallback(url)
+        run_browser(url)
     finally:
-        # Окно закрыто: Ollama (трей и сервер) не оставляем в фоне — она держит видеопамять.
+        # После закрытия вкладки LocalAI останавливаем Ollama, чтобы освободить видеопамять.
         engine.shutdown()
 
 

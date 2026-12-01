@@ -39,8 +39,8 @@ Python is not required to run a prebuilt package. The app is designed for Window
 ## Install
 
 1. Open this fork's [Releases section](https://github.com/FMulder007/FM-local-ai/releases) and download an archive if a prebuilt package is available for the version you need. If no release is available, go to [Build from source](#build-from-source).
-2. Extract the archive and run `LocalAI.exe`. The app displays your hardware information and recommended model.
-3. Click "Install and open chat" and confirm. Ollama (about 1.6 GB) and the selected model will be downloaded; then the chat opens.
+2. Extract the archive and run `LocalAI.exe`. The app starts its local server and opens LocalAI in a new tab in your default browser.
+3. Click "Install and open chat" and confirm. Ollama (about 1.6 GB) and the selected model will be downloaded; then you can use the chat in your browser.
 
 If Windows displays a SmartScreen warning ("Windows protected your PC"), note that the executable may not be code-signed. Verify the source of any prebuilt package before running it. You can inspect and build the application from this repository's source code.
 
@@ -51,12 +51,12 @@ The Ollama installer and application require about 3 GB of disk space, plus spac
 - Chat requests are processed by Ollama running on the same computer (usually at `127.0.0.1:11434`).
 - Network access is used to download Ollama from `ollama.com`, models from `registry.ollama.ai`, and check for updates through GitHub and the Ollama registry.
 - Application settings are stored in `%APPDATA%\\LocalAI`.
-- Chat history is stored in the embedded application's local WebView storage, not in a separate server database.
+- Chat history is stored in the browser profile's local storage, not in a separate server database. History from the previous embedded WebView window is not migrated automatically.
 - No Local AI account is required to use the chat.
 
 ## Build from source
 
-Requires Python 3.10 or newer. Stack: Python, [pywebview](https://pywebview.flowrl.com/), a built-in HTTP server and HTML/CSS/JavaScript in `ui/` (no bundlers or JavaScript frameworks).
+Requires Python 3.10 or newer. Stack: Python, a built-in HTTP server and HTML/CSS/JavaScript in `ui/` (no bundlers or JavaScript frameworks). When run from source, LocalAI opens in your default browser.
 
 ```powershell
 pip install -r requirements.txt

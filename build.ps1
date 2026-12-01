@@ -1,4 +1,4 @@
-# Builds a single-file dist\LocalAI.exe. Needs: Python 3.10+, pip install pywebview pyinstaller pillow
+# Builds a single-file dist\LocalAI.exe browser launcher. Needs: Python 3.10+, pip install pyinstaller pillow
 # (keep this file ASCII-only: Windows PowerShell 5.1 misreads BOM-less UTF-8)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
