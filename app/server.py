@@ -274,4 +274,4 @@ def start():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     threading.Thread(target=get_hw, daemon=True).start()
     threading.Thread(target=engine.wake, daemon=True).start()
-    return srv, f"http://127.0.0.1:{srv.server_address[1]}//
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
