@@ -323,7 +323,7 @@ def _run_chat_task(task, data):
                             break
 
                         clean_content = round_content
-                        if not tool_calls:
+                        if use_web_tools and not tool_calls:
                             tool_calls, clean_content = websearch.extract_text_tool_calls(round_content)
                             if tool_calls:
                                 # Qwen3 иногда выдаёт вызов инструмента как текстовый блок.
