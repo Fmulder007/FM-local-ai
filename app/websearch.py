@@ -37,8 +37,8 @@ SYSTEM_PROMPT = (
 def system_prompt():
     now = datetime.now().astimezone()
     current = now.strftime("%Y-%m-%d %H:%M %Z").strip()
-    return SYSTEM_PROMPT + (
-        "\\nТекущие дата и местное время компьютера: " + current
+    return SYSTEM_PROMPT + chr(10) + (
+        "Текущие дата и местное время компьютера: " + current
         + ". Относительные даты (сегодня, вчера, завтра) трактуй относительно этого времени."
     )
 
