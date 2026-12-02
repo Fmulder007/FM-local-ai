@@ -2,8 +2,11 @@
 import html
 import ipaddress
 import json
+import os
 import re
 import socket
+import threading
+import time
 from datetime import datetime
 import urllib.error
 import urllib.parse
@@ -11,6 +14,8 @@ import urllib.request
 from html.parser import HTMLParser
 
 SEARXNG_URL = "http://127.0.0.1:8080"
+LOG_PATH = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "LocalAI", "websearch.log")
+_LOG_LOCK = threading.Lock()
 SEARCH_TIMEOUT = 20
 PAGE_TIMEOUT = 12
 MAX_QUERY = 400
@@ -86,16 +91,36 @@ def _json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
+def log_event(message):
+    """Добавляет краткую диагностическую запись, не влияя на работу инструмента."""
+    line = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S%z")
+    line += " [WEB] " + " ".join(str(message).split())[:300] + "\n"
+    try:
+        os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+        with _LOG_LOCK:
+            with open(LOG_PATH, "a", encoding="utf-8") as stream:
+                stream.write(line)
+    except OSError:
+        # Диагностика не должна ломать сам поиск, если лог недоступен.
+        pass
+
+
 def _search_endpoint(path, params):
     request = urllib.request.Request(
         SEARXNG_URL + path + "?" + params,
         headers={"User-Agent": "LocalAI/1.0", "Accept": "application/json"},
     )
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    started = time.monotonic()
     with opener.open(request, timeout=SEARCH_TIMEOUT) as response:
         payload = json.loads(response.read(2 * 1024 * 1024).decode("utf-8"))
+        status = response.status
     if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
         raise RuntimeError("Ответ SearXNG не похож на JSON-выдачу поиска.")
+    log_event(
+        f"SEARCH HTTP GET {path}: HTTP {status}, "
+        f"raw_results={len(payload['results'])}, elapsed_ms={int((time.monotonic() - started) * 1000)}"
+    )
     return payload
 
 
@@ -116,13 +141,17 @@ def _http_error(exc):
 def search(query):
     query = str(query or "").strip()[:MAX_QUERY]
     if not query:
+        log_event("SEARCH rejected: empty query")
         return _json({"ok": False, "error": "Пустой поисковый запрос."})
 
+    started = time.monotonic()
+    log_event(f"SEARCH start query_chars={len(query)}")
     params = urllib.parse.urlencode({"q": query, "format": "json", "safesearch": 0})
     try:
         try:
             payload = _search_endpoint("/search", params)
         except urllib.error.HTTPError as exc:
+            log_event(f"SEARCH /search returned HTTP {exc.code}")
             if exc.code != 404:
                 raise RuntimeError(_http_error(exc)) from None
             # В актуальном API SearXNG поддерживаются оба адреса: /search и /.
@@ -130,14 +159,17 @@ def search(query):
             try:
                 payload = _search_endpoint("/", params)
             except urllib.error.HTTPError as fallback:
+                log_event(f"SEARCH fallback / returned HTTP {fallback.code}")
                 raise RuntimeError(
                     _http_error(exc) + "; резервный адрес: " + _http_error(fallback)
                 ) from None
         except urllib.error.URLError as exc:
+            log_event(f"SEARCH connection failed: {type(exc.reason).__name__}")
             raise RuntimeError(
                 "Не удалось подключиться к http://127.0.0.1:8080: " + str(exc.reason)
             ) from None
     except Exception as exc:  # noqa: BLE001
+        log_event(f"SEARCH failed: {type(exc).__name__}")
         return _json({
             "ok": False,
             "error": "Поиск через SearXNG не выполнен. " + str(exc)[:500],
@@ -164,6 +196,10 @@ def search(query):
         if len(results) >= MAX_RESULTS:
             break
 
+    log_event(
+        f"SEARCH success results={len(results)}, "
+        f"elapsed_ms={int((time.monotonic() - started) * 1000)}"
+    )
     return _json({"ok": True, "query": query, "results": results})
 
 
@@ -254,8 +290,11 @@ class _SafeRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def open_page(url):
+    started = time.monotonic()
     try:
-        _check_public_url(url)
+        parsed_url = _check_public_url(url)
+        host = parsed_url.hostname or "unknown"
+        log_event(f"OPEN_PAGE start host={host}")
         request = urllib.request.Request(
             url,
             headers={
@@ -270,8 +309,12 @@ def open_page(url):
         )
         with opener.open(request, timeout=PAGE_TIMEOUT) as response:
             final_url = response.geturl()
-            _check_public_url(final_url)
+            final_parsed = _check_public_url(final_url)
             content_type = response.headers.get_content_type()
+            log_event(
+                f"OPEN_PAGE response host={final_parsed.hostname or 'unknown'}, "
+                f"HTTP {response.status}, type={content_type}"
+            )
             if content_type not in (
                 "text/html", "text/plain", "application/xhtml+xml", "application/json"
             ):
@@ -309,9 +352,15 @@ def open_page(url):
         text = re.sub(r"\n{3,}", "\n\n", "\n".join(line for line in lines if line))
         text = text[:MAX_PAGE_TEXT]
         if not text:
+            log_event(f"OPEN_PAGE empty text host={host}")
             return _json({"ok": False, "error": "Не удалось извлечь текст страницы."})
+        log_event(
+            f"OPEN_PAGE success host={host}, text_chars={len(text)}, "
+            f"elapsed_ms={int((time.monotonic() - started) * 1000)}"
+        )
         return _json({"ok": True, "title": title, "url": final_url, "text": text})
     except Exception as exc:  # noqa: BLE001
+        log_event(f"OPEN_PAGE failed: {type(exc).__name__}")
         return _json({"ok": False, "error": str(exc)[:300]})
 
 
@@ -351,6 +400,7 @@ def implicit_search_query(thinking, messages):
     return ""
 
 def execute_tool(name, arguments):
+    log_event(f"TOOL call name={str(name)[:40]}")
     if not isinstance(arguments, dict):
         return _json({"ok": False, "error": "Некорректные аргументы инструмента."})
     if name == "web_search":
