@@ -380,6 +380,14 @@ def _run_chat_task(task, data):
                             else:
                                 result = websearch.execute_tool(name, arguments)
                                 tools_used += 1
+                                if name == "web_search":
+                                    try:
+                                        search_result = json.loads(result)
+                                    except (TypeError, ValueError):
+                                        search_result = {}
+                                    if search_result.get("ok") is not True:
+                                        detail = search_result.get("error") or "Сервис не вернул результаты."
+                                        raise RuntimeError("Веб-поиск не выполнен: " + str(detail))
                             messages.append({
                                 "role": "tool",
                                 "tool_name": name,
