@@ -157,6 +157,8 @@ def search(query):
 
             added = 0
             for item in raw_results:
+                if len(results) >= MAX_RESULTS:
+                    break
                 if not isinstance(item, dict):
                     continue
                 url = str(item.get("href") or item.get("url") or "").strip()
@@ -190,9 +192,6 @@ def search(query):
             backend_errors.append(f"{backend}: {detail}")
             elapsed = int((time.monotonic() - backend_started) * 1000)
             log_event(f"SEARCH backend={backend} failed elapsed_ms={elapsed}: {detail}")
-
-        if len(results) >= MAX_RESULTS:
-            break
 
     elapsed = int((time.monotonic() - started) * 1000)
     if not results:
