@@ -9,6 +9,3 @@ dist/
 LocalAI.spec
 __pycache__/
 *.pyc
-
-# Local SearXNG instance secret
-/deploy/searxng/.env

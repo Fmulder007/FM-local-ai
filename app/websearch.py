@@ -1,4 +1,4 @@
-"""Поиск через локальный SearXNG и безопасное чтение публичных веб-страниц."""
+"""Поиск через DDGS и безопасное чтение публичных веб-страниц."""
 import html
 import ipaddress
 import json
@@ -13,13 +13,14 @@ import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
-SEARXNG_URL = "http://127.0.0.1:38765"
 LOG_PATH = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "LocalAI", "websearch.log")
 _LOG_LOCK = threading.Lock()
 SEARCH_TIMEOUT = 20
 PAGE_TIMEOUT = 12
 MAX_QUERY = 400
 MAX_RESULTS = 8
+DDGS_FETCH_RESULTS = 32
+DDGS_BACKENDS = "bing,brave,duckduckgo,google"
 MAX_PAGE_BYTES = 2 * 1024 * 1024
 MAX_PAGE_TEXT = 9000
 MAX_TOOL_ROUNDS = 4
@@ -66,7 +67,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "web_search",
-            "description": "Search the public web with SearXNG. Use for fresh or externally verifiable information.",
+            "description": "Search the public web through DDGS metasearch (Bing, Brave, DuckDuckGo and Google). Use for fresh or externally verifiable information.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -111,39 +112,6 @@ def log_event(message):
         pass
 
 
-def _search_endpoint(path, params):
-    request = urllib.request.Request(
-        SEARXNG_URL + path + "?" + params,
-        headers={"User-Agent": "LocalAI/1.0", "Accept": "application/json"},
-    )
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    started = time.monotonic()
-    with opener.open(request, timeout=SEARCH_TIMEOUT) as response:
-        payload = json.loads(response.read(2 * 1024 * 1024).decode("utf-8"))
-        status = response.status
-    if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
-        raise RuntimeError("Ответ SearXNG не похож на JSON-выдачу поиска.")
-    log_event(
-        f"SEARCH HTTP GET {path}: HTTP {status}, "
-        f"raw_results={len(payload['results'])}, elapsed_ms={int((time.monotonic() - started) * 1000)}"
-    )
-    return payload
-
-
-def _http_error(exc):
-    try:
-        body = exc.read(500).decode("utf-8", errors="replace")
-    except Exception:
-        body = ""
-    body = " ".join(body.split())
-    if len(body) > 240:
-        body = body[:240] + "…"
-    detail = f"HTTP {exc.code} от {exc.url or 'SearXNG'}"
-    if body:
-        detail += ": " + body
-    return detail
-
-
 def search(query):
     query = str(query or "").strip()[:MAX_QUERY]
     if not query:
@@ -151,59 +119,56 @@ def search(query):
         return _json({"ok": False, "error": "Пустой поисковый запрос."})
 
     started = time.monotonic()
-    log_event(f"SEARCH start query={query!r}")
-    params = urllib.parse.urlencode({"q": query, "format": "json", "safesearch": 0})
+    log_event(f"SEARCH start query={query!r} backends={DDGS_BACKENDS}")
     try:
-        try:
-            payload = _search_endpoint("/search", params)
-        except urllib.error.HTTPError as exc:
-            log_event(f"SEARCH /search returned HTTP {exc.code}")
-            if exc.code != 404:
-                raise RuntimeError(_http_error(exc)) from None
-            # В актуальном API SearXNG поддерживаются оба адреса: /search и /.
-            # Второй путь также помогает выявить устаревшую или нестандартную конфигурацию.
-            try:
-                payload = _search_endpoint("/", params)
-            except urllib.error.HTTPError as fallback:
-                log_event(f"SEARCH fallback / returned HTTP {fallback.code}")
-                raise RuntimeError(
-                    _http_error(exc) + "; резервный адрес: " + _http_error(fallback)
-                ) from None
-        except urllib.error.URLError as exc:
-            log_event(f"SEARCH connection failed: {type(exc.reason).__name__}")
-            raise RuntimeError(
-                "Не удалось подключиться к " + SEARXNG_URL + ": " + str(exc.reason)
-            ) from None
+        # Import lazily so LocalAI can still start if dependencies have not yet been updated.
+        from ddgs import DDGS
+    except ImportError as exc:
+        detail = "Не установлен пакет ddgs. Выполните в PowerShell: py -m pip install -r requirements.txt"
+        log_event(f"SEARCH failed: DDGS dependency missing: {exc}")
+        return _json({"ok": False, "error": detail})
+
+    try:
+        with DDGS(timeout=SEARCH_TIMEOUT) as client:
+            raw_results = client.text(
+                query,
+                region="wt-wt",
+                safesearch="moderate",
+                max_results=DDGS_FETCH_RESULTS,
+                backend=DDGS_BACKENDS,
+            )
+        if not isinstance(raw_results, list):
+            raise RuntimeError("DDGS вернул результат неожиданного формата.")
     except Exception as exc:  # noqa: BLE001
-        log_event(f"SEARCH failed: {type(exc).__name__}: {exc}")
+        detail = f"{type(exc).__name__}: {exc}"
+        log_event(f"SEARCH failed: {detail}")
         return _json({
             "ok": False,
-            "error": "Поиск через SearXNG не выполнен. " + str(exc)[:500],
+            "error": "Поиск через DDGS не выполнен. " + detail[:500],
         })
 
     results = []
     seen = set()
-    for item in payload.get("results", []):
+    for item in raw_results:
         if not isinstance(item, dict):
             continue
-        url = str(item.get("url") or "").strip()
+        url = str(item.get("href") or item.get("url") or "").strip()
         title = str(item.get("title") or "").strip()
         if not url or not title or url in seen:
             continue
         seen.add(url)
-        engines = item.get("engines") or []
-        source = str(item.get("engine") or ", ".join(str(x) for x in engines) or "SearXNG")
         results.append({
             "title": title[:300],
             "url": url[:2048],
-            "snippet": str(item.get("content") or "")[:700],
-            "source": source[:160],
+            "snippet": str(item.get("body") or item.get("snippet") or "")[:700],
+            "source": "DDGS metasearch",
         })
         if len(results) >= MAX_RESULTS:
             break
 
     log_event(
         f"SEARCH success results={len(results)}, "
+        f"raw_results={len(raw_results)}, backends={DDGS_BACKENDS}, "
         f"elapsed_ms={int((time.monotonic() - started) * 1000)}"
     )
     return _json({"ok": True, "query": query, "results": results})

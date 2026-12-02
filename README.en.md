@@ -22,6 +22,7 @@ Python is not required to run a prebuilt package. The app is designed for Window
 - **Dynamic Ollama library.** Searches the official library, shows all returned result pages and model tags/quantizations with their sizes and context windows. Marks variants that pass the memory and disk estimate; other variants remain visible too. You can pull any local model by its exact `model:tag` or `author/model:tag` name.
 - **Automated setup.** Downloads the Ollama installer with resume support, verifies its digital signature, installs without administrator rights and downloads the selected model with progress information. You can choose the Ollama and model directories and move models with one button.
 - **Chat.** Streaming replies, Markdown and code blocks, multiple chats, a reasoning mode, attaching text files and images (for models that support them), and response speed in tokens per second.
+- **Web search.** Models with tool support (such as Qwen3) can search Bing, Brave, DuckDuckGo and Google through DDGS, open result pages and cite sources. Answer generation stays local in Ollama.
 - **About the model panel:** capabilities, size, context length, where the model runs (GPU or CPU), and Ollama version.
 - **Updates:** checks Ollama and model versions; updates are initiated by the user.
 - **Uninstall:** the "Remove everything…" command lets you choose whether to remove models, Ollama and application files.
@@ -49,10 +50,20 @@ The Ollama installer and application require about 3 GB of disk space, plus spac
 ## Data and network access
 
 - Chat requests are processed by Ollama running on the same computer (usually at `127.0.0.1:11434`).
-- Network access is used to search and browse the library on `ollama.com`, download Ollama and models from `registry.ollama.ai`, and check for updates through GitHub and the Ollama registry. Once a model is downloaded, chat itself runs locally.
+- Network access is used to search and browse the library on `ollama.com`, download Ollama and models from `registry.ollama.ai`, check for updates through GitHub and the Ollama registry, and perform web searches requested by the model. DDGS sends search queries to external search providers and selected result pages are fetched for reading; response generation remains local in Ollama.
 - Application settings are stored in `%APPDATA%\\LocalAI`.
 - Chats and unfinished replies are stored as individual JSON files in `%APPDATA%\LocalAI\chats`, without SQLite. Generation continues while the browser tab is closed, as long as the computer stays on and LocalAI with Ollama keep running. Reopening the page restores the conversation and the active reply. History from the previous embedded WebView window is not migrated automatically.
 - No Local AI account is required to use the chat.
+
+## Web search
+
+Web search runs inside LocalAI through the Python DDGS library. No separate service, Docker, Podman or additional ports are required. DDGS queries Bing, Brave, DuckDuckGo and Google and combines the returned results. Availability depends on each provider's own limits and anti-automation protections.
+
+When running from source, DDGS is installed with the other Python dependencies:
+
+    py -m pip install -r requirements.txt
+
+For a prebuilt package, DDGS is bundled into the executable. Search queries are sent to external search providers; answer generation remains local in Ollama.
 
 ## Build from source
 

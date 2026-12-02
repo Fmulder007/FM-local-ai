@@ -1,2 +1,3 @@
 pyinstaller
 pillow
+ddgs==9.16.1
