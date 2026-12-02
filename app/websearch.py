@@ -15,7 +15,6 @@ from html.parser import HTMLParser
 
 LOG_PATH = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "LocalAI", "websearch.log")
 _LOG_LOCK = threading.Lock()
-SEARCH_TIMEOUT = 20
 PAGE_TIMEOUT = 12
 MAX_QUERY = 400
 MAX_RESULTS = 8
