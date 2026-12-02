@@ -327,11 +327,32 @@ def _run_chat_task(task, data):
                             tool_calls, clean_content = websearch.extract_text_tool_calls(round_content)
                             if tool_calls:
                                 # Qwen3 иногда выдаёт вызов инструмента как текстовый блок.
-                                # Убираем служебный XML из видимого ответа, сохраняя обычный текст.
                                 with _chat_lock:
                                     current = reply.get("content", "")
                                     if current.endswith(round_content):
                                         reply["content"] = current[:-len(round_content)] + clean_content if round_content else current
+                        if use_web_tools and not tool_calls:
+                            tool_calls, clean_thinking = websearch.extract_text_tool_calls(round_thinking)
+                            if tool_calls:
+                                # Резервный разбор также нужен, если Qwen3 вывела XML вызова
+                                # в поле thinking, а не в обычный content.
+                                round_thinking = clean_thinking
+                                with _chat_lock:
+                                    current = reply.get("thinking", "")
+                                    if current.endswith(clean_thinking) is False and round_thinking:
+                                        reply["thinking"] = current[:-len(round_thinking)] + clean_thinking
+                        if use_web_tools and not tool_calls and tools_used == 0:
+                            query = websearch.implicit_search_query(round_thinking, messages)
+                            if query:
+                                # Если модель словами сообщила, что собирается искать,
+                                # но не сформировала машинный вызов, выполняем поиск по вопросу.
+                                tool_calls = [{
+                                    "type": "function",
+                                    "function": {
+                                        "name": "web_search",
+                                        "arguments": {"query": query},
+                                    },
+                                }]
                         if not tool_calls:
                             break
 
