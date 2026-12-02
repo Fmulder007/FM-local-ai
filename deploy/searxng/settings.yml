@@ -1,0 +1,23 @@
+use_default_settings: true
+
+search:
+  safe_search: 0
+  default_lang: auto
+  formats:
+    - html
+    - json
+
+engines:
+  - name: duckduckgo
+    disabled: false
+  - name: google
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false
+
+server:
+  limiter: false
+  public_instance: false
+  image_proxy: false
