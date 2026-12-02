@@ -5,6 +5,7 @@ import json
 import re
 import socket
 from datetime import datetime
+import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -85,25 +86,61 @@ def _json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
+def _search_endpoint(path, params):
+    request = urllib.request.Request(
+        SEARXNG_URL + path + "?" + params,
+        headers={"User-Agent": "LocalAI/1.0", "Accept": "application/json"},
+    )
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(request, timeout=SEARCH_TIMEOUT) as response:
+        payload = json.loads(response.read(2 * 1024 * 1024).decode("utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
+        raise RuntimeError("Ответ SearXNG не похож на JSON-выдачу поиска.")
+    return payload
+
+
+def _http_error(exc):
+    try:
+        body = exc.read(500).decode("utf-8", errors="replace")
+    except Exception:
+        body = ""
+    body = " ".join(body.split())
+    if len(body) > 240:
+        body = body[:240] + "…"
+    detail = f"HTTP {exc.code} от {exc.url or 'SearXNG'}"
+    if body:
+        detail += ": " + body
+    return detail
+
+
 def search(query):
     query = str(query or "").strip()[:MAX_QUERY]
     if not query:
         return _json({"ok": False, "error": "Пустой поисковый запрос."})
 
     params = urllib.parse.urlencode({"q": query, "format": "json", "safesearch": 0})
-    request = urllib.request.Request(
-        SEARXNG_URL + "/search?" + params,
-        headers={"User-Agent": "LocalAI/1.0", "Accept": "application/json"},
-    )
     try:
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        with opener.open(request, timeout=SEARCH_TIMEOUT) as response:
-            payload = json.loads(response.read(2 * 1024 * 1024).decode("utf-8"))
+        try:
+            payload = _search_endpoint("/search", params)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise RuntimeError(_http_error(exc)) from None
+            # В актуальном API SearXNG поддерживаются оба адреса: /search и /.
+            # Второй путь также помогает выявить устаревшую или нестандартную конфигурацию.
+            try:
+                payload = _search_endpoint("/", params)
+            except urllib.error.HTTPError as fallback:
+                raise RuntimeError(
+                    _http_error(exc) + "; резервный адрес: " + _http_error(fallback)
+                ) from None
+        except urllib.error.URLError as exc:
+            raise RuntimeError(
+                "Не удалось подключиться к http://127.0.0.1:8080: " + str(exc.reason)
+            ) from None
     except Exception as exc:  # noqa: BLE001
         return _json({
             "ok": False,
-            "error": "SearXNG недоступен. Запусти deploy/searxng/start.ps1. "
-                     "Подробность: " + str(exc)[:240],
+            "error": "Поиск через SearXNG не выполнен. " + str(exc)[:500],
         })
 
     results = []
