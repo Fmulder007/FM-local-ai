@@ -304,7 +304,7 @@ def implicit_search_query(thinking, messages):
     text = str(thinking or "").lower()
     if "web_search" not in text:
         return ""
-    if not re.search(r"\\b(использ\\w*|вызва\\w*|поиск\\w*|найт\\w*|искать)\\b", text):
+    if not re.search(r"\b(использ\w*|вызва\w*|поиск\w*|найт\w*|искать)\b", text):
         return ""
     for message in reversed(messages or []):
         if message.get("role") == "user":
