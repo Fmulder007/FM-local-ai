@@ -774,7 +774,7 @@ async function watchGeneration(chatId, model) {
     try {
       snapshot = await getJSON('/api/chat/state?id=' + encodeURIComponent(chatId));
     } catch {
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 900));
       continue;
     }
     if (!snapshot.id) break;
