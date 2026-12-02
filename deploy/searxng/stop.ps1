@@ -8,13 +8,19 @@ if (-not (Test-Path -LiteralPath $envFile)) {
     Write-Host 'SearXNG has not been configured on this computer.'
     exit 0
 }
-if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
-    throw 'Docker is not installed or is not in PATH.'
+
+$containerCli = Get-Command docker -ErrorAction SilentlyContinue
+if (-not $containerCli) {
+    $containerCli = Get-Command podman -ErrorAction SilentlyContinue
 }
+if (-not $containerCli) {
+    throw 'Docker or Podman with Compose support is not installed or is not in PATH.'
+}
+$containerCommand = $containerCli.Source
 
 Push-Location $root
 try {
-    & docker compose --env-file $envFile -f $composeFile down
+    & $containerCommand compose --env-file $envFile -f $composeFile down
     if ($LASTEXITCODE -ne 0) {
         throw 'SearXNG could not be stopped.'
     }
