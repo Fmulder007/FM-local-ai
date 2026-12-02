@@ -27,7 +27,6 @@ if (-not (Test-Path -LiteralPath $envFile)) {
         'SEARXNG_VERSION=latest'
         'SEARXNG_HOST=127.0.0.1'
         'SEARXNG_PORT=8080'
-        'SEARXNG_BIND_ADDRESS=0.0.0.0'
         "SEARXNG_SECRET=$secret"
     ) | Set-Content -LiteralPath $envFile -Encoding ASCII
 }
