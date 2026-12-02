@@ -4,6 +4,6 @@ $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 python tools\make_icon.py
 python -m PyInstaller --noconfirm --onefile --windowed --name LocalAI --icon app\icon.ico `
-    --add-data "ui;ui" --paths app --hidden-import catalog --hidden-import engine --hidden-import hw --hidden-import server `
+    --add-data "ui;ui" --paths app --hidden-import catalog --hidden-import engine --hidden-import hw --hidden-import server --hidden-import websearch `
     app\main.py
 Write-Host "Done: $PSScriptRoot\dist\LocalAI.exe"
