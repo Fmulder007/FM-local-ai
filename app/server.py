@@ -220,6 +220,7 @@ def _run_chat_task(task, data):
 
     try:
         if engine.DEMO:
+            websearch.log_event("WEB_TOOLS unavailable: demo mode")
             _task_status(task, "loading")
             time.sleep(1.0)
             _task_status(task, "running")
@@ -256,6 +257,10 @@ def _run_chat_task(task, data):
             if language_prompt:
                 messages.insert(0, {"role": "system", "content": language_prompt})
             use_web_tools = "tools" in caps
+            if use_web_tools:
+                websearch.log_event(f"WEB_TOOLS enabled model={model}")
+            else:
+                websearch.log_event(f"WEB_TOOLS disabled model={model}: model has no tools capability")
             if use_web_tools:
                 messages.insert(1 if language_prompt else 0, {
                     "role": "system",
@@ -355,8 +360,11 @@ def _run_chat_task(task, data):
                                     },
                                 }]
                         if not tool_calls:
+                            if use_web_tools and tools_used == 0:
+                                websearch.log_event("MODEL completed without requesting a web tool")
                             break
 
+                        websearch.log_event(f"MODEL requested web_tools count={len(tool_calls)}")
                         messages.append({
                             "role": "assistant",
                             "thinking": round_thinking,
