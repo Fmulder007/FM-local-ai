@@ -21,7 +21,9 @@ const S = {
   chats: store.get('chats', []), chat: store.get('chat', null), think: store.get('think', false),
   streaming: null, job: null, poll: null, jobTried: null,
   upd: null, updBusy: false, pending: [], pendingFiles: [],
-  stat: null, statFor: null, speed: store.get('speed', {}), pcBusy: false,
+  stat: null, statFor: null, statBusy: false, statPending: false,
+  statTimer: null, statPollToken: 0, statPolling: false,
+  speed: store.get('speed', {}), pcBusy: false,
   pathEdit: null, pathErr: '', pathBusy: false, modelState: 'unknown',
   library: { query: '', page: 1, nextPage: 0, results: [], family: '', familyCloud: false, tags: [], busy: false, tagsBusy: false, error: '', onlyFit: false, loaded: false },
 };
@@ -90,6 +92,8 @@ function show(view) {
   S.view = view;
   ['scan', 'welcome', 'install', 'chat'].forEach((v) => { $('#v-' + v).hidden = v !== view; });
   $('#modelChip').hidden = view !== 'chat';
+  if (view === 'chat') startModelInfoPolling();
+  else stopModelInfoPolling();
   renderModelState();
 }
 function render() {
@@ -481,12 +485,11 @@ async function removeModel(id) {
 }
 
 /* ---------- о модели и обновления ---------- */
-function openAbout() { $('#aboutModal').hidden = false; S.info = null; renderAbout(); loadAbout(); }
-async function loadAbout() {
-  const id = S.model;
-  try { const r = await api('/api/model?name=' + encodeURIComponent(id)); S.info = r.ok ? await r.json() : {}; } catch { S.info = {}; }
-  if (S.model === id && !$('#aboutModal').hidden) renderAbout();
-  if (S.model === id && S.info.id === id) { S.stat = S.info; if (S.view === 'chat') renderSideStats(); }
+function openAbout() {
+  $('#aboutModal').hidden = false;
+  S.info = S.stat?.id === S.model ? S.stat : null;
+  renderAbout();
+  loadStats();
   if (!S.upd) checkUpdates(false);
 }
 async function checkUpdates(force) {
@@ -610,11 +613,57 @@ function uninstallDone(j) {
 }
 
 /* ---------- статистика модели в боковой панели ---------- */
+function stopModelInfoPolling() {
+  S.statPollToken++;
+  if (S.statTimer) clearTimeout(S.statTimer);
+  S.statTimer = null;
+  S.statPolling = false;
+}
+function startModelInfoPolling() {
+  if (S.statPolling || S.view !== 'chat' || !S.model) return;
+  S.statPolling = true;
+  const token = ++S.statPollToken;
+  const tick = async () => {
+    if (token !== S.statPollToken || S.view !== 'chat') return;
+    await loadStats();
+    if (token === S.statPollToken && S.view === 'chat') {
+      S.statTimer = setTimeout(tick, 1500);
+    } else {
+      S.statPolling = false;
+    }
+  };
+  tick();
+}
 async function loadStats() {
   const id = S.model;
+  if (!id) return;
+  if (S.statBusy) {
+    if (S.statFor !== id) S.statPending = true;
+    return;
+  }
+  S.statBusy = true;
   S.statFor = id;
-  try { const r = await api('/api/model?name=' + encodeURIComponent(id)); S.stat = r.ok ? await r.json() : { id }; } catch { S.stat = { id }; }
-  if (S.model === id && S.view === 'chat') renderSideStats();
+  let info;
+  try {
+    const r = await api('/api/model?name=' + encodeURIComponent(id));
+    info = r.ok ? await r.json() : { id };
+  } catch {
+    info = { id };
+  } finally {
+    S.statBusy = false;
+  }
+  if (S.model === id && S.view === 'chat') {
+    S.stat = info;
+    if (!$('#aboutModal').hidden) {
+      S.info = info;
+      renderAbout();
+    }
+    renderSideStats();
+  }
+  if (S.statPending && S.view === 'chat') {
+    S.statPending = false;
+    loadStats();
+  }
 }
 function renderSideStats() {
   const m = modelById(S.model), i = S.stat?.id === S.model ? S.stat : null, w = i?.where;
