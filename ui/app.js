@@ -767,13 +767,14 @@ async function watchGeneration(chatId, model) {
   const marker = { chatId, model };
   S.streaming = marker;
   setSendMode(true);
+  let lastLocalSave = 0;
   for (;;) {
     if (S.streaming !== marker) return;
     let snapshot;
     try {
       snapshot = await getJSON('/api/chat/state?id=' + encodeURIComponent(chatId));
     } catch {
-      await new Promise((resolve) => setTimeout(resolve, 900));
+      await new Promise((resolve) => setTimeout(resolve, 100));
       continue;
     }
     if (!snapshot.id) break;
@@ -782,27 +783,59 @@ async function watchGeneration(chatId, model) {
     const chat = S.chats[i];
     const state = snapshot.generation?.state || 'done';
     const reply = chat.messages?.[chat.messages.length - 1];
-    if (reply?.role === 'assistant' && snapshot.reply) Object.assign(reply, snapshot.reply);
-    chat.generation = snapshot.generation || { state: 'done' };
-    if (reply?.role === 'assistant') {
-      if (['queued', 'loading'].includes(state)) reply.status = 'loading';
-      else if (state === 'running') reply.status = 'running';
-      else delete reply.status;
-      if (state === 'interrupted' && !reply.error) reply.error = t('generationInterrupted');
+    let changed = false;
+
+    if (reply?.role === 'assistant' && snapshot.reply) {
+      for (const key of ['content', 'thinking', 'error']) {
+        if (snapshot.reply[key] !== undefined && reply[key] !== snapshot.reply[key]) {
+          reply[key] = snapshot.reply[key];
+          changed = true;
+        }
+      }
     }
-    if (snapshot.generation?.speed > 0) {
+    const generation = snapshot.generation || { state: 'done' };
+    if (!chat.generation || chat.generation.state !== generation.state
+      || chat.generation.speed !== generation.speed) changed = true;
+    chat.generation = generation;
+    if (reply?.role === 'assistant') {
+      const status = ['queued', 'loading'].includes(state) ? 'loading'
+        : state === 'running' ? 'running' : '';
+      if (reply.status !== status) {
+        if (status) reply.status = status;
+        else delete reply.status;
+        changed = true;
+      }
+      if (state === 'interrupted' && !reply.error) {
+        reply.error = t('generationInterrupted');
+        changed = true;
+      }
+    }
+    if (snapshot.generation?.speed > 0 && S.speed[model] !== snapshot.generation.speed) {
       S.speed[model] = snapshot.generation.speed;
       store.set('speed', S.speed);
+      changed = true;
     }
-    if (['queued', 'loading'].includes(state)) S.modelState = 'loading';
-    else if (['running', 'done', 'stopped'].includes(state)) S.modelState = 'ready';
-    else if (state === 'error') S.modelState = 'error';
-    renderModelState();
-    store.set('chats', S.chats);
+    const modelState = ['queued', 'loading'].includes(state) ? 'loading'
+      : ['running', 'done', 'stopped'].includes(state) ? 'ready'
+        : state === 'error' ? 'error' : '';
+    if (modelState && S.modelState !== modelState) {
+      S.modelState = modelState;
+      renderModelState();
+      changed = true;
+    }
+
     const active = ['queued', 'loading', 'running'].includes(state);
-    paintGeneration(chatId, active);
+    if (changed) {
+      // Частый опрос не должен заставлять браузер сохранять всю историю 10 раз в секунду.
+      const now = Date.now();
+      if (!lastLocalSave || now - lastLocalSave >= 600 || !active) {
+        store.set('chats', S.chats);
+        lastLocalSave = now;
+      }
+      paintGeneration(chatId, active);
+    }
     if (!active) break;
-    await new Promise((resolve) => setTimeout(resolve, 600));
+    await new Promise((resolve) => setTimeout(resolve, 100));
   }
   if (S.streaming !== marker) return;
   S.streaming = null;
@@ -811,7 +844,6 @@ async function watchGeneration(chatId, model) {
   saveChats();
   if (S.model === model) loadStats();
 }
-
 async function stopGeneration(wait = false) {
   const active = S.streaming;
   if (!active) return;
