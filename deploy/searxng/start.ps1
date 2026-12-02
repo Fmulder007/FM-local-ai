@@ -4,9 +4,14 @@ $root = $PSScriptRoot
 $envFile = Join-Path $root '.env'
 $composeFile = Join-Path $root 'docker-compose.yml'
 
-if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
-    throw 'Docker is not installed or is not in PATH. Install and start Docker Desktop first.'
+$containerCli = Get-Command docker -ErrorAction SilentlyContinue
+if (-not $containerCli) {
+    $containerCli = Get-Command podman -ErrorAction SilentlyContinue
 }
+if (-not $containerCli) {
+    throw 'Docker or Podman with Compose support is not installed or is not in PATH.'
+}
+$containerCommand = $containerCli.Source
 
 if (-not (Test-Path -LiteralPath $envFile)) {
     $bytes = New-Object byte[] 32
@@ -29,9 +34,9 @@ if (-not (Test-Path -LiteralPath $envFile)) {
 
 Push-Location $root
 try {
-    & docker compose --env-file $envFile -f $composeFile up -d
+    & $containerCommand compose --env-file $envFile -f $composeFile up -d
     if ($LASTEXITCODE -ne 0) {
-        throw 'SearXNG could not be started. Check that Docker Desktop is running.'
+        throw 'SearXNG could not be started. Check that Docker Desktop or Podman is running and Compose is available.'
     }
 }
 finally {
@@ -40,4 +45,4 @@ finally {
 
 Write-Host ''
 Write-Host 'SearXNG is starting at http://127.0.0.1:8080'
-Write-Host 'Keep Docker Desktop running while you use web search in LocalAI.'
+Write-Host 'Keep the container engine running while you use web search in LocalAI.'
