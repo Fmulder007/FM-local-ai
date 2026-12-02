@@ -19,8 +19,10 @@ SEARCH_TIMEOUT = 20
 PAGE_TIMEOUT = 12
 MAX_QUERY = 400
 MAX_RESULTS = 8
-DDGS_FETCH_RESULTS = 32
-DDGS_BACKENDS = "bing,brave,duckduckgo,google"
+DDGS_FETCH_RESULTS = 8
+DDGS_BACKENDS = ("bing", "brave", "duckduckgo", "google")
+DDGS_BACKEND_TIMEOUT = 8
+DDGS_REGION = "us-en"
 MAX_PAGE_BYTES = 2 * 1024 * 1024
 MAX_PAGE_TEXT = 9000
 MAX_TOOL_ROUNDS = 4
@@ -119,7 +121,10 @@ def search(query):
         return _json({"ok": False, "error": "Пустой поисковый запрос."})
 
     started = time.monotonic()
-    log_event(f"SEARCH start query={query!r} backends={DDGS_BACKENDS}")
+    log_event(
+        f"SEARCH start query={query!r} region={DDGS_REGION} "
+        f"backends={','.join(DDGS_BACKENDS)}"
+    )
     try:
         # Import lazily so LocalAI can still start if dependencies have not yet been updated.
         from ddgs import DDGS
@@ -128,48 +133,79 @@ def search(query):
         log_event(f"SEARCH failed: DDGS dependency missing: {exc}")
         return _json({"ok": False, "error": detail})
 
-    try:
-        with DDGS(timeout=SEARCH_TIMEOUT) as client:
-            raw_results = client.text(
-                query,
-                region="wt-wt",
-                safesearch="moderate",
-                max_results=DDGS_FETCH_RESULTS,
-                backend=DDGS_BACKENDS,
-            )
-        if not isinstance(raw_results, list):
-            raise RuntimeError("DDGS вернул результат неожиданного формата.")
-    except Exception as exc:  # noqa: BLE001
-        detail = f"{type(exc).__name__}: {exc}"
-        log_event(f"SEARCH failed: {detail}")
-        return _json({
-            "ok": False,
-            "error": "Поиск через DDGS не выполнен. " + detail[:500],
-        })
-
     results = []
     seen = set()
-    for item in raw_results:
-        if not isinstance(item, dict):
-            continue
-        url = str(item.get("href") or item.get("url") or "").strip()
-        title = str(item.get("title") or "").strip()
-        if not url or not title or url in seen:
-            continue
-        seen.add(url)
-        results.append({
-            "title": title[:300],
-            "url": url[:2048],
-            "snippet": str(item.get("body") or item.get("snippet") or "")[:700],
-            "source": "DDGS metasearch",
-        })
+    backend_errors = []
+    backends_with_results = 0
+
+    # Query each backend separately. This isolates provider failures and makes
+    # their actual HTTP/rate-limit errors visible instead of hiding them behind
+    # a single aggregate "No results found" exception from DDGS.
+    for backend in DDGS_BACKENDS:
+        backend_started = time.monotonic()
+        try:
+            with DDGS(timeout=DDGS_BACKEND_TIMEOUT) as client:
+                raw_results = client.text(
+                    query,
+                    region=DDGS_REGION,
+                    safesearch="moderate",
+                    max_results=DDGS_FETCH_RESULTS,
+                    backend=backend,
+                )
+            if not isinstance(raw_results, list):
+                raise RuntimeError("DDGS вернул результат неожиданного формата.")
+
+            added = 0
+            for item in raw_results:
+                if not isinstance(item, dict):
+                    continue
+                url = str(item.get("href") or item.get("url") or "").strip()
+                title = str(item.get("title") or "").strip()
+                if not url or not title or url in seen:
+                    continue
+                seen.add(url)
+                results.append({
+                    "title": title[:300],
+                    "url": url[:2048],
+                    "snippet": str(item.get("body") or item.get("snippet") or "")[:700],
+                    "source": backend,
+                })
+                added += 1
+                if len(results) >= MAX_RESULTS:
+                    break
+
+            elapsed = int((time.monotonic() - backend_started) * 1000)
+            if raw_results:
+                backends_with_results += 1
+                log_event(
+                    f"SEARCH backend={backend} success raw_results={len(raw_results)} "
+                    f"unique_added={added} elapsed_ms={elapsed}"
+                )
+            else:
+                detail = "поисковик вернул пустую выдачу"
+                backend_errors.append(f"{backend}: {detail}")
+                log_event(f"SEARCH backend={backend} empty elapsed_ms={elapsed}")
+        except Exception as exc:  # noqa: BLE001
+            detail = f"{type(exc).__name__}: {exc}"
+            backend_errors.append(f"{backend}: {detail}")
+            elapsed = int((time.monotonic() - backend_started) * 1000)
+            log_event(f"SEARCH backend={backend} failed elapsed_ms={elapsed}: {detail}")
+
         if len(results) >= MAX_RESULTS:
             break
 
+    elapsed = int((time.monotonic() - started) * 1000)
+    if not results:
+        detail = "; ".join(backend_errors) or "поисковики не вернули результаты"
+        log_event(f"SEARCH failed: no results from any backend; elapsed_ms={elapsed}; {detail}")
+        return _json({
+            "ok": False,
+            "error": "DDGS не вернул результатов. " + detail[:700],
+        })
+
     log_event(
         f"SEARCH success results={len(results)}, "
-        f"raw_results={len(raw_results)}, backends={DDGS_BACKENDS}, "
-        f"elapsed_ms={int((time.monotonic() - started) * 1000)}"
+        f"backends_with_results={backends_with_results}, elapsed_ms={elapsed}"
     )
     return _json({"ok": True, "query": query, "results": results})
 
