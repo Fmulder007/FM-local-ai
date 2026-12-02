@@ -16,6 +16,7 @@ import catalog
 import engine
 import hw
 import library
+import websearch
 
 DONATE_URL = "https://dalink.to/olegche"
 UI_DIR = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "ui")
@@ -254,39 +255,109 @@ def _run_chat_task(task, data):
             }.get(reply_language)
             if language_prompt:
                 messages.insert(0, {"role": "system", "content": language_prompt})
+            messages.insert(1 if language_prompt else 0, {
+                "role": "system",
+                "content": websearch.SYSTEM_PROMPT,
+            })
             if "vision" not in caps:
                 messages = [{k: v for k, v in m.items() if k != "images"} for m in messages]
-            body = {"model": model, "messages": messages, "stream": True, "keep_alive": -1}
-            if "think" in caps:
-                body["think"] = bool(data.get("think"))
-            req = urllib.request.Request(engine.BASE + "/api/chat", data=json.dumps(body).encode(),
-                                         headers={"Content-Type": "application/json"})
+
             with engine.model_session(model):
                 if task["stop"].is_set():
                     terminal = "stopped"
                 else:
                     _task_status(task, "running")
-                    with urllib.request.urlopen(req, timeout=600) as resp:
-                        task["response"] = resp
-                        for line in resp:
-                            if task["stop"].is_set():
-                                terminal = "stopped"
-                                break
-                            if not line.strip():
-                                continue
-                            item = json.loads(line)
-                            if item.get("error"):
-                                raise RuntimeError(item["error"])
-                            msg = item.get("message") or {}
-                            with _chat_lock:
-                                if msg.get("content"):
-                                    reply["content"] = reply.get("content", "") + msg["content"]
-                                if msg.get("thinking"):
-                                    reply["thinking"] = reply.get("thinking", "") + msg["thinking"]
-                            if item.get("done") and item.get("eval_count") and item.get("eval_duration"):
-                                task["speed"] = item["eval_count"] / (item["eval_duration"] / 1e9)
-                            save_if_due()
+                    tools_used = 0
+                    for tool_round in range(websearch.MAX_TOOL_ROUNDS + 1):
+                        if task["stop"].is_set():
+                            terminal = "stopped"
+                            break
+                        body = {
+                            "model": model,
+                            "messages": messages,
+                            "stream": True,
+                            "keep_alive": -1,
+                        }
+                        if tool_round < websearch.MAX_TOOL_ROUNDS:
+                            body["tools"] = websearch.TOOLS
+                        if "think" in caps:
+                            body["think"] = bool(data.get("think"))
+                        req = urllib.request.Request(
+                            engine.BASE + "/api/chat",
+                            data=json.dumps(body).encode(),
+                            headers={"Content-Type": "application/json"},
+                        )
+                        round_content = ""
+                        tool_calls = []
+                        with urllib.request.urlopen(req, timeout=600) as resp:
+                            task["response"] = resp
+                            for line in resp:
+                                if task["stop"].is_set():
+                                    terminal = "stopped"
+                                    break
+                                if not line.strip():
+                                    continue
+                                item = json.loads(line)
+                                if item.get("error"):
+                                    raise RuntimeError(item["error"])
+                                msg = item.get("message") or {}
+                                with _chat_lock:
+                                    if msg.get("content"):
+                                        chunk = msg["content"]
+                                        reply["content"] = reply.get("content", "") + chunk
+                                        round_content += chunk
+                                    if msg.get("thinking"):
+                                        reply["thinking"] = reply.get("thinking", "") + msg["thinking"]
+                                if msg.get("tool_calls"):
+                                    tool_calls = msg["tool_calls"]
+                                if item.get("done") and item.get("eval_count") and item.get("eval_duration"):
+                                    task["speed"] = item["eval_count"] / (item["eval_duration"] / 1e9)
+                                save_if_due()
                         task["response"] = None
+                        if terminal == "stopped":
+                            break
+
+                        clean_content = round_content
+                        if not tool_calls:
+                            tool_calls, clean_content = websearch.extract_text_tool_calls(round_content)
+                            if tool_calls:
+                                # Qwen3 иногда выдаёт вызов инструмента как текстовый блок.
+                                # Убираем служебный XML из видимого ответа, сохраняя обычный текст.
+                                with _chat_lock:
+                                    current = reply.get("content", "")
+                                    if current.endswith(round_content):
+                                        reply["content"] = current[:-len(round_content)] + clean_content if round_content else current
+                        if not tool_calls:
+                            break
+
+                        messages.append({
+                            "role": "assistant",
+                            "content": clean_content,
+                            "tool_calls": tool_calls,
+                        })
+                        for call in tool_calls:
+                            function = call.get("function") or {}
+                            name = str(function.get("name") or "")
+                            arguments = function.get("arguments") or {}
+                            if isinstance(arguments, str):
+                                try:
+                                    arguments = json.loads(arguments)
+                                except ValueError:
+                                    arguments = {}
+                            if tools_used >= websearch.MAX_TOOL_CALLS:
+                                result = json.dumps({
+                                    "ok": False,
+                                    "error": "Достигнут предел вызовов веб-инструментов для одного ответа.",
+                                }, ensure_ascii=False)
+                            else:
+                                result = websearch.execute_tool(name, arguments)
+                                tools_used += 1
+                            messages.append({
+                                "role": "tool",
+                                "name": name,
+                                "content": result,
+                            })
+                        save_if_due(force=True)
     except Exception as e:  # noqa: BLE001
         if task["stop"].is_set():
             terminal = "stopped"
