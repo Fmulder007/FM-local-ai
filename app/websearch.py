@@ -77,7 +77,8 @@ def search(query):
         headers={"User-Agent": "LocalAI/1.0", "Accept": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=SEARCH_TIMEOUT) as response:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(request, timeout=SEARCH_TIMEOUT) as response:
             payload = json.loads(response.read(2 * 1024 * 1024).decode("utf-8"))
     except Exception as exc:  # noqa: BLE001
         return _json({
