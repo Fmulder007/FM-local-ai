@@ -291,6 +291,7 @@ class _SafeRedirect(urllib.request.HTTPRedirectHandler):
 
 def open_page(url):
     started = time.monotonic()
+    host = "unknown"
     try:
         parsed_url = _check_public_url(url)
         host = parsed_url.hostname or "unknown"
@@ -318,12 +319,14 @@ def open_page(url):
             if content_type not in (
                 "text/html", "text/plain", "application/xhtml+xml", "application/json"
             ):
+                log_event(f"OPEN_PAGE rejected host={host}: unsupported type={content_type}")
                 return _json({
                     "ok": False,
                     "error": "Страница вернула неподдерживаемый тип содержимого: " + content_type,
                 })
             length = response.headers.get("Content-Length")
             if length and int(length) > MAX_PAGE_BYTES:
+                log_event(f"OPEN_PAGE rejected host={host}: content too large")
                 return _json({"ok": False, "error": "Страница слишком большая."})
             raw = response.read(MAX_PAGE_BYTES + 1)
             charset = response.headers.get_content_charset() or "utf-8"
@@ -359,8 +362,11 @@ def open_page(url):
             f"elapsed_ms={int((time.monotonic() - started) * 1000)}"
         )
         return _json({"ok": True, "title": title, "url": final_url, "text": text})
+    except urllib.error.HTTPError as exc:
+        log_event(f"OPEN_PAGE failed host={host}: HTTP {exc.code}")
+        return _json({"ok": False, "error": str(exc)[:300]})
     except Exception as exc:  # noqa: BLE001
-        log_event(f"OPEN_PAGE failed: {type(exc).__name__}")
+        log_event(f"OPEN_PAGE failed host={host}: {type(exc).__name__}")
         return _json({"ok": False, "error": str(exc)[:300]})
 
 
