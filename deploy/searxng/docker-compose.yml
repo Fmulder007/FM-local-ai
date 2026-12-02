@@ -9,8 +9,9 @@ services:
       - "${SEARXNG_HOST:-127.0.0.1}:${SEARXNG_PORT:-8080}:8080"
     environment:
       SEARXNG_SECRET: ${SEARXNG_SECRET:?Run start.ps1 to create the local environment file}
-      SEARXNG_BIND_ADDRESS: 0.0.0.0
-      SEARXNG_PORT: 8080
+      GRANIAN_HOST: 0.0.0.0
+      GRANIAN_PORT: 8080
+      FORCE_OWNERSHIP: "false"
     volumes:
       - ./settings.yml:/etc/searxng/settings.yml:ro
       - searxng-cache:/var/cache/searxng/
