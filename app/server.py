@@ -255,10 +255,12 @@ def _run_chat_task(task, data):
             }.get(reply_language)
             if language_prompt:
                 messages.insert(0, {"role": "system", "content": language_prompt})
-            messages.insert(1 if language_prompt else 0, {
-                "role": "system",
-                "content": websearch.SYSTEM_PROMPT,
-            })
+            use_web_tools = "tools" in caps
+            if use_web_tools:
+                messages.insert(1 if language_prompt else 0, {
+                    "role": "system",
+                    "content": websearch.SYSTEM_PROMPT,
+                })
             if "vision" not in caps:
                 messages = [{k: v for k, v in m.items() if k != "images"} for m in messages]
 
@@ -268,7 +270,8 @@ def _run_chat_task(task, data):
                 else:
                     _task_status(task, "running")
                     tools_used = 0
-                    for tool_round in range(websearch.MAX_TOOL_ROUNDS + 1):
+                    rounds = websearch.MAX_TOOL_ROUNDS + 1 if use_web_tools else 1
+                    for tool_round in range(rounds):
                         if task["stop"].is_set():
                             terminal = "stopped"
                             break
@@ -278,7 +281,7 @@ def _run_chat_task(task, data):
                             "stream": True,
                             "keep_alive": -1,
                         }
-                        if tool_round < websearch.MAX_TOOL_ROUNDS:
+                        if use_web_tools and tool_round < websearch.MAX_TOOL_ROUNDS:
                             body["tools"] = websearch.TOOLS
                         if "think" in caps:
                             body["think"] = bool(data.get("think"))
