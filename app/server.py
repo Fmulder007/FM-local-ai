@@ -291,6 +291,7 @@ def _run_chat_task(task, data):
                             headers={"Content-Type": "application/json"},
                         )
                         round_content = ""
+                        round_thinking = ""
                         tool_calls = []
                         with urllib.request.urlopen(req, timeout=600) as resp:
                             task["response"] = resp
@@ -311,8 +312,9 @@ def _run_chat_task(task, data):
                                         round_content += chunk
                                     if msg.get("thinking"):
                                         reply["thinking"] = reply.get("thinking", "") + msg["thinking"]
+                                        round_thinking += msg["thinking"]
                                 if msg.get("tool_calls"):
-                                    tool_calls = msg["tool_calls"]
+                                    tool_calls.extend(msg["tool_calls"])
                                 if item.get("done") and item.get("eval_count") and item.get("eval_duration"):
                                     task["speed"] = item["eval_count"] / (item["eval_duration"] / 1e9)
                                 save_if_due()
@@ -335,6 +337,7 @@ def _run_chat_task(task, data):
 
                         messages.append({
                             "role": "assistant",
+                            "thinking": round_thinking,
                             "content": clean_content,
                             "tool_calls": tool_calls,
                         })
@@ -357,7 +360,7 @@ def _run_chat_task(task, data):
                                 tools_used += 1
                             messages.append({
                                 "role": "tool",
-                                "name": name,
+                                "tool_name": name,
                                 "content": result,
                             })
                         save_if_due(force=True)
