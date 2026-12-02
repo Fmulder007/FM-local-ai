@@ -26,9 +26,23 @@ if (-not (Test-Path -LiteralPath $envFile)) {
     @(
         'SEARXNG_VERSION=latest'
         'SEARXNG_HOST=127.0.0.1'
-        'SEARXNG_PORT=8080'
+        'SEARXNG_PORT=38765'
         "SEARXNG_SECRET=$secret"
     ) | Set-Content -LiteralPath $envFile -Encoding ASCII
+}
+else {
+    # Migrate the previous default without overwriting a user-selected custom port.
+    $envLines = @(Get-Content -LiteralPath $envFile)
+    $envUpdated = $false
+    for ($i = 0; $i -lt $envLines.Count; $i++) {
+        if ($envLines[$i] -eq 'SEARXNG_PORT=8080') {
+            $envLines[$i] = 'SEARXNG_PORT=38765'
+            $envUpdated = $true
+        }
+    }
+    if ($envUpdated) {
+        Set-Content -LiteralPath $envFile -Value $envLines -Encoding ASCII
+    }
 }
 
 Push-Location $root
@@ -43,5 +57,5 @@ finally {
 }
 
 Write-Host ''
-Write-Host 'SearXNG is starting at http://127.0.0.1:8080'
+Write-Host 'SearXNG is starting at http://127.0.0.1:38765'
 Write-Host 'Keep the container engine running while you use web search in LocalAI.'

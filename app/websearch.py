@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
-SEARXNG_URL = "http://127.0.0.1:8080"
+SEARXNG_URL = "http://127.0.0.1:38765"
 LOG_PATH = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "LocalAI", "websearch.log")
 _LOG_LOCK = threading.Lock()
 SEARCH_TIMEOUT = 20
@@ -172,7 +172,7 @@ def search(query):
         except urllib.error.URLError as exc:
             log_event(f"SEARCH connection failed: {type(exc.reason).__name__}")
             raise RuntimeError(
-                "Не удалось подключиться к http://127.0.0.1:8080: " + str(exc.reason)
+                "Не удалось подключиться к " + SEARXNG_URL + ": " + str(exc.reason)
             ) from None
     except Exception as exc:  # noqa: BLE001
         log_event(f"SEARCH failed: {type(exc).__name__}: {exc}")
