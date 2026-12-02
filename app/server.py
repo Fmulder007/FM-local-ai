@@ -259,7 +259,7 @@ def _run_chat_task(task, data):
             if use_web_tools:
                 messages.insert(1 if language_prompt else 0, {
                     "role": "system",
-                    "content": websearch.SYSTEM_PROMPT,
+                    "content": websearch.system_prompt(),
                 })
             if "vision" not in caps:
                 messages = [{k: v for k, v in m.items() if k != "images"} for m in messages]
