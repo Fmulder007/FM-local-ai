@@ -336,11 +336,12 @@ def _run_chat_task(task, data):
                             if tool_calls:
                                 # Резервный разбор также нужен, если Qwen3 вывела XML вызова
                                 # в поле thinking, а не в обычный content.
+                                raw_thinking = round_thinking
                                 round_thinking = clean_thinking
                                 with _chat_lock:
                                     current = reply.get("thinking", "")
-                                    if current.endswith(clean_thinking) is False and round_thinking:
-                                        reply["thinking"] = current[:-len(round_thinking)] + clean_thinking
+                                    if raw_thinking and current.endswith(raw_thinking):
+                                        reply["thinking"] = current[:-len(raw_thinking)] + clean_thinking
                         if use_web_tools and not tool_calls and tools_used == 0:
                             query = websearch.implicit_search_query(round_thinking, messages)
                             if query:
