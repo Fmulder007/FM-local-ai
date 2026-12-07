@@ -1,0 +1,4 @@
+tcpdump: listening on ng2, link-type NULL (BSD loopback), capture size 256 bytes
+3770 packets captured
+3770 packets received by filter
+0 packets dropped by kernel

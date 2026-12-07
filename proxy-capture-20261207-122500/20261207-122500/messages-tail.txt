@@ -1,0 +1,1500 @@
+Nov 22 18:49:44 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 18:49:44 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 18:49:44 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 18:53:42 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 18:53:42 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 19:00:21 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 19:00:21 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 19:08:04 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 22 19:08:04 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 19:08:04 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 19:08:04 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 19:08:04 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 19:08:04 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 19:08:04 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 19:08:04 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 19:10:15 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 19:12:23 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 22 19:12:23 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 19:12:23 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 19:12:23 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 19:12:23 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 19:12:23 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 19:12:23 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 19:12:23 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 19:24:21 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 19:24:21 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 19:24:21 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 19:24:21 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 19:24:21 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 19:24:21 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 19:53:55 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 19:59:45 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 19:59:45 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 20:07:42 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 20:07:42 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 20:07:42 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 20:07:42 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 20:07:42 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 20:07:42 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 20:07:42 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4059 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4060 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4061 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4064 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4065 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4066 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4067 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4068 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4069 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4070 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:10 <kern.err> proxy kernel: ng_mppc_decompress: 4071 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4072 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4073 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4074 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4075 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4076 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 20:08:11 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 20:13:18 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 20:17:36 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 20:24:14 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 20:24:14 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 20:24:14 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 20:24:14 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 20:24:14 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 20:24:14 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 20:24:14 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 20:24:14 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 20:27:45 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 20:36:37 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 20:36:37 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 20:36:37 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 20:36:37 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 20:36:37 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 20:36:37 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 20:45:29 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 20:50:45 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 20:50:45 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 21:01:42 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 22 21:06:09 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 21:06:09 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 21:07:09 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 21:14:40 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 21:14:40 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 21:14:40 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 21:14:40 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 21:21:55 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 21:21:55 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 21:28:43 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 21:28:43 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 21:28:43 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 21:28:43 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 21:28:43 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 21:28:43 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 21:29:35 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 21:29:35 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:44 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:44 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:44 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 22 21:34:44 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 21:35:00 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 21:35:00 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 21:35:00 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 21:35:00 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 21:35:00 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 21:35:00 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 21:35:00 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 21:35:00 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 21:36:11 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 21:50:06 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 21:50:06 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 21:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 21:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 21:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 21:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 21:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 21:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 21:58:03 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 21:58:03 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 22:09:00 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 22 22:09:00 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 22 22:09:00 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 22:09:00 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 22:16:38 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 22:16:38 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 22:20:24 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 22:20:24 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 22:20:24 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 22:20:24 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 22:34:37 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 22:40:43 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 22:40:43 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 22:40:43 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 22:49:34 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 22:49:34 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 22:52:52 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 22:52:52 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 22:52:52 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 22:52:52 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 22:52:52 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 22:52:52 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 22:52:52 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 22:52:52 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 23:00:53 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 23:02:12 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 23:02:12 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 23:02:12 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 23:02:12 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 23:02:12 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 23:02:12 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 23:02:12 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 23:02:12 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 23:03:21 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 23:03:21 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 23:10:46 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 23:15:11 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 23:15:11 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 23:15:11 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 23:15:11 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 23:15:11 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 23:15:11 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 23:15:11 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 23:15:11 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 23:28:39 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 23:31:02 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 22 23:31:02 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 23:31:02 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 23:31:02 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 23:31:02 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 23:31:02 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 23:31:02 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 23:31:02 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 23:35:39 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 23:35:39 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 23:35:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 23:35:39 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 23:35:39 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 23:35:43 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 23:37:42 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 23:37:42 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 23:37:42 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 23:37:42 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 23:37:42 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 23:37:42 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 23:41:44 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 22 23:41:44 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 22 23:42:32 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 23:44:38 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 22 23:47:02 <auth.err> proxy sshd[74282]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Nov 22 23:55:31 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 22 23:57:20 <auth.err> proxy sshd[76694]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Nov 22 23:59:11 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 22 23:59:11 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 22 23:59:11 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 22 23:59:11 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 22 23:59:11 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 22 23:59:11 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 22 23:59:11 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 22 23:59:11 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:08:35 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:09:38 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:16:51 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:22:00 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:22:00 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:22:00 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:22:00 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:22:00 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:22:00 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:22:00 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:22:00 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 00:29:30 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:29:30 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:29:30 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:29:30 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:29:30 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:29:30 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:29:30 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 00:32:31 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:33:44 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:33:44 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:34:27 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:34:27 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:34:27 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:34:27 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:34:27 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:34:27 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:34:27 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:34:27 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 00:35:58 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 23 00:35:58 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 00:35:58 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 00:35:58 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 00:35:58 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 00:35:58 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 00:38:53 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:38:53 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:38:53 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:38:53 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:38:53 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:38:53 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:38:53 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:39:50 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:39:50 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:39:50 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:07 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:33 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:42 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:42 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:42 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:42 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:42 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:42 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:42 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:44:42 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:47:33 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 00:47:33 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:47:33 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:47:33 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:47:33 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:47:33 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:47:33 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:47:33 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:53:20 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:53:20 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:53:20 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:53:20 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:53:20 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 00:56:53 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:56:53 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:56:53 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 00:58:29 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 00:58:29 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:58:29 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:58:29 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 00:59:15 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 01:00:16 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:00:16 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 01:00:16 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 01:01:21 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:01:21 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:01:21 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 01:01:21 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 01:03:57 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 01:03:57 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:03:57 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:03:57 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:10:08 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 01:10:08 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 01:10:08 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 01:13:10 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 01:13:10 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:13:10 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:14:35 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 01:14:35 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:16:44 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 01:16:44 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 01:16:44 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 01:16:44 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:16:44 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:16:44 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:28:08 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 01:28:08 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 01:31:13 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:31:13 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:31:13 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:33:33 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 01:33:33 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 01:33:33 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 01:33:33 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:33:33 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:33:33 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:33:33 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 01:33:33 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 01:39:18 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 01:39:18 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:44:08 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:46:57 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 01:46:57 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 01:46:57 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 01:46:57 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 01:46:57 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 01:46:57 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:46:57 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:46:57 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:48:13 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:54:15 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:54:15 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:54:15 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:54:15 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 01:54:15 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 01:55:09 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 01:55:09 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:55:09 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:55:09 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:55:09 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 01:55:09 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 01:56:16 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 01:56:16 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 01:56:16 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 01:56:16 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 01:56:16 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 02:00:36 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 02:00:36 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 02:05:15 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 02:05:15 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 02:05:15 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 02:05:25 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 02:05:25 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 02:05:25 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 02:05:25 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 02:05:25 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 02:12:07 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 02:13:32 <auth.err> proxy sshd[10419]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Nov 23 02:13:52 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 02:13:52 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 02:16:20 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 02:16:20 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 02:21:56 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 02:21:56 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 02:21:56 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 02:23:46 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 02:23:46 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 02:25:42 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 02:25:42 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 02:25:42 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 02:25:42 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 02:25:42 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 02:25:42 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 02:27:40 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 02:27:40 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 02:27:40 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 02:27:40 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 02:30:14 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 02:31:11 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 02:54:57 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 02:54:57 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 02:57:27 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 03:20:15 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 03:23:46 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 03:29:33 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 03:29:33 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 03:29:33 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 03:29:33 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 03:29:33 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 03:29:33 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 03:29:33 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4053 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4054 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4055 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4056 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4057 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4058 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4059 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4060 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4061 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4062 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4063 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4064 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4065 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4066 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4067 packets dropped, node 0xfffff802506b3800
+Nov 23 03:32:04 <kern.err> proxy kernel: ng_mppc_decompress: 4068 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 03:57:24 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 04:03:34 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 04:06:29 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 04:09:19 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 04:09:19 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:09:19 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:11:34 <kern.err> proxy kernel: ng_mppc_decompress: 4071 packets dropped, node 0xfffff802506b3800
+Nov 23 04:11:34 <kern.err> proxy kernel: ng_mppc_decompress: 4072 packets dropped, node 0xfffff802506b3800
+Nov 23 04:11:34 <kern.err> proxy kernel: ng_mppc_decompress: 4073 packets dropped, node 0xfffff802506b3800
+Nov 23 04:11:34 <kern.err> proxy kernel: ng_mppc_decompress: 4074 packets dropped, node 0xfffff802506b3800
+Nov 23 04:11:34 <kern.err> proxy kernel: ng_mppc_decompress: 4075 packets dropped, node 0xfffff802506b3800
+Nov 23 04:11:34 <kern.err> proxy kernel: ng_mppc_decompress: 4076 packets dropped, node 0xfffff802506b3800
+Nov 23 04:19:45 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 04:19:45 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:19:45 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:19:45 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 04:19:45 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 04:19:45 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 04:19:45 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 04:21:26 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:21:26 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:21:26 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 04:22:58 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 04:22:58 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 04:22:58 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 04:29:51 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 04:29:51 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 04:29:51 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:29:51 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:29:51 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 04:29:51 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 04:32:36 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 04:32:36 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 04:41:27 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 04:41:27 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:41:27 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:41:27 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 04:41:27 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 04:41:27 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 04:50:33 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 04:50:33 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:50:33 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:50:33 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 04:50:33 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 04:50:33 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 04:50:33 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:39 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:48 <kern.err> proxy kernel: ng_mppc_decompress: 4076 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:48 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:48 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:48 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:48 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:48 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 04:55:48 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 04:57:48 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 04:57:48 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 04:57:48 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 04:57:48 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 04:57:48 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 04:57:48 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 04:57:48 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:02 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:27 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:27 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 05:06:46 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 05:09:22 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 05:09:22 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 05:09:22 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 05:09:22 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 05:42:51 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 05:42:51 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 05:42:51 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 05:42:51 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 05:59:02 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 05:59:02 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 05:59:02 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 06:02:13 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 06:14:34 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 06:14:34 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 06:14:34 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 06:24:47 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 06:24:47 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 06:24:47 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 06:36:22 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 06:36:22 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 06:36:22 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 06:36:22 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 06:41:03 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 06:46:15 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 06:46:15 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 06:46:15 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 06:46:15 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 06:46:15 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 06:46:15 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 06:46:15 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 06:46:15 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 07:15:32 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 07:23:26 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 07:23:26 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 07:23:26 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 07:23:26 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 07:23:26 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 07:23:26 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 07:26:43 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 07:32:46 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 07:33:11 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 07:33:11 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 07:51:55 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 07:51:55 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 07:51:55 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 08:11:03 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 08:11:03 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 08:11:03 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 08:18:31 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:18 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:36 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 08:24:36 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 08:25:40 <kern.notice> proxy kernel: Limiting open port RST response from 51 to 45 packets/sec
+Nov 23 08:27:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 08:27:39 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 08:27:39 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 08:30:27 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 08:30:27 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 08:30:27 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 08:43:55 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 08:47:39 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 08:47:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 08:47:39 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 09:00:29 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 09:00:29 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 09:00:29 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 09:00:29 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 09:00:29 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 09:00:29 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 09:00:29 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 09:00:29 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 09:03:25 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 09:09:10 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 09:17:44 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 09:17:44 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 09:26:03 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 09:28:40 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 09:28:40 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 09:28:40 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 09:28:40 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 09:32:33 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 09:32:33 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 09:46:16 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 09:48:29 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 09:48:53 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 09:48:53 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 09:48:53 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 09:48:53 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 09:48:53 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 09:51:05 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 09:51:05 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 09:51:05 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 09:51:05 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 09:51:05 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 09:51:05 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 10:02:03 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 10:02:03 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 10:03:16 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 10:28:59 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 10:28:59 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 10:28:59 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 10:28:59 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 10:28:59 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 10:41:09 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 10:41:09 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 10:41:09 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 10:41:09 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 10:41:09 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 10:41:09 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 10:45:02 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 10:47:41 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 10:47:41 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 10:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 10:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 10:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 10:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 10:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 10:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 10:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 10:52:10 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:10:04 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 11:10:04 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:10:04 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 11:11:47 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 11:11:47 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:11:47 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:11:47 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:11:47 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:14:22 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 11:14:22 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 11:14:50 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:14:50 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 11:16:37 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:16:37 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:16:37 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:16:37 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:22:45 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 11:22:45 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 11:22:45 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 11:22:45 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:22:45 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:22:45 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:22:45 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:22:45 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 11:27:56 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 11:27:56 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 11:27:56 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 11:27:56 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:27:56 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:27:56 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:27:56 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:29:34 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 11:30:30 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:01 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:01 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:01 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:01 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:01 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:01 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:01 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:01 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:36 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:59 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:34:59 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:35:53 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:40:56 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 11:41:05 <kern.notice> proxy kernel: Limiting open port RST response from 74 to 58 packets/sec
+Nov 23 11:42:15 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 11:42:15 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 11:42:15 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 11:42:15 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:42:15 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:42:15 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:42:15 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:45:34 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 11:45:34 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 11:45:34 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 11:45:34 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:45:34 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:45:34 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:45:34 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:45:34 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:24 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:24 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 11:51:26 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:52:44 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 11:52:44 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:52:44 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 11:55:06 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 11:55:06 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 11:55:51 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 11:55:51 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 12:00:28 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 12:00:28 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 12:00:28 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 12:00:28 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 12:00:28 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 12:00:28 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 12:06:25 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 12:06:25 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 12:06:25 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 12:06:25 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 12:06:25 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 12:06:25 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 12:06:25 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 12:09:36 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 12:09:36 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 12:09:36 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 12:09:36 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 12:09:36 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 12:09:36 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 12:09:36 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 12:09:36 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 12:15:23 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 12:23:19 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 12:23:19 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 12:23:19 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 12:23:19 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 12:23:19 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 12:23:19 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 12:23:19 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 12:23:19 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 12:24:15 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 12:24:15 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 12:24:15 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 12:24:15 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 12:24:19 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 12:24:19 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 12:24:19 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 12:26:49 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 12:26:49 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 12:26:49 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 12:26:49 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 12:32:41 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 12:32:41 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 12:32:41 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 12:32:41 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 12:32:41 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 12:32:41 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 12:32:41 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 12:32:41 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 12:35:14 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 12:50:30 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 12:50:30 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 12:50:30 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 12:50:30 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 12:50:30 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 12:50:30 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 12:50:30 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 12:50:30 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:02:45 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:02:45 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:02:45 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:02:45 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:02:45 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:02:45 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:01 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:01 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:01 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:01 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:01 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:06 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:06 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:06 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:06 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:06 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:06 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:03:06 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:16:47 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:16:47 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:16:47 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:16:47 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:22 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:18:55 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 13:19:37 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:19:37 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:19:37 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 13:21:27 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:21:27 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 13:23:39 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 13:31:35 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 13:32:35 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:37:50 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 13:37:50 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:37:50 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:37:50 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:37:50 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4073 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4074 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4075 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4076 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:27 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:39:50 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 13:42:00 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:42:00 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:42:00 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:42:00 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:44:28 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 13:44:35 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 13:44:35 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 13:47:06 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 13:47:06 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 13:47:06 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:47:06 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:47:06 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:47:06 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:47:06 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:49:39 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:49:39 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:49:39 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:49:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:49:39 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:49:39 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 13:51:01 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:51:01 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:51:01 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 13:52:16 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 13:52:16 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 13:52:16 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 13:52:16 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 13:52:16 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4077 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 14:00:46 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 14:02:51 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 14:02:51 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 14:02:51 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 14:02:51 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 14:02:51 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 14:02:51 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 14:02:51 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 14:02:51 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 14:14:57 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 14:14:57 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 14:14:57 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 14:14:57 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 14:14:57 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 14:14:57 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 14:14:57 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 14:17:14 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 14:17:14 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 14:17:14 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 14:17:14 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 14:21:38 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 14:21:49 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 14:21:49 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 14:21:49 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 14:21:49 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 14:32:19 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 14:34:38 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 14:34:38 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 14:34:38 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 14:34:38 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 14:34:38 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 14:34:38 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 14:34:47 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 14:38:21 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 14:38:21 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 14:38:21 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 14:38:21 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 14:38:21 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 14:38:21 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 14:38:21 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 14:38:21 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 14:42:10 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 14:42:10 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 14:42:10 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:30 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:30 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:30 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:30 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:30 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:30 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:30 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:39 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:39 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:39 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 14:48:39 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 14:49:56 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 14:49:56 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 14:49:56 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 14:49:56 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 14:57:54 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 14:57:54 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 15:08:15 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 15:08:15 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:08:15 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:08:15 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 15:08:15 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 15:08:15 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 15:13:16 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:14:30 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 15:14:30 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:14:30 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:15:42 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 15:15:42 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 15:18:43 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:19:28 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 15:19:28 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 15:19:28 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 15:19:28 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 15:19:28 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 15:19:28 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 15:19:28 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 15:23:01 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 15:23:01 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:23:01 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:23:01 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 15:23:01 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 15:23:01 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 15:27:09 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 15:27:09 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 15:27:09 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 15:33:54 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 15:33:54 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 15:33:54 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 15:33:54 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 15:33:54 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:33:54 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 15:38:58 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 15:42:48 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 15:42:48 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 15:43:56 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 15:43:56 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 15:43:56 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 15:43:56 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:43:56 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:43:56 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 15:46:54 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:47:10 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 15:47:10 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 15:47:10 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 15:47:10 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:52 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 15:48:59 <kern.notice> proxy kernel: Limiting open port RST response from 66 to 46 packets/sec
+Nov 23 15:50:56 <kern.info> proxy kernel: em0: link state changed to DOWN
+Nov 23 15:51:07 <kern.info> proxy kernel: em0: link state changed to UP
+Nov 23 15:51:41 <kern.info> proxy kernel: em0: link state changed to DOWN
+Nov 23 15:51:44 <kern.info> proxy kernel: em0: link state changed to UP
+Nov 23 15:53:34 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 15:53:34 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 15:56:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 15:57:16 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 16:03:12 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 16:03:12 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 16:03:12 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 16:03:12 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 16:03:12 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 16:14:30 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 16:14:30 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 16:15:31 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 16:15:31 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 16:15:31 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 16:15:31 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 16:16:01 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 16:16:01 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 16:16:01 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 16:16:01 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 16:16:01 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 16:16:01 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 16:16:01 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 16:16:01 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 16:27:08 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 16:27:08 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 16:29:30 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 16:30:03 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 16:30:03 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 16:30:03 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 16:30:03 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 16:30:03 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 16:30:18 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 16:30:25 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 16:32:20 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 16:32:38 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 16:32:38 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 16:32:38 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 16:32:38 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 16:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 16:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 16:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 16:34:39 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 16:37:22 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 16:37:22 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 16:38:36 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 16:38:36 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 16:38:36 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 16:41:45 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 16:44:37 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 16:44:37 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 16:44:37 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 16:44:37 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 16:44:37 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 16:44:37 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 16:44:58 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 16:50:04 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 16:56:21 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 23 16:56:21 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 23 16:56:21 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 23 16:56:21 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 16:56:21 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 16:56:21 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 16:56:21 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 16:56:21 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 17:05:35 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 17:05:35 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 17:05:35 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 17:08:19 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 17:08:19 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 17:08:19 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 17:08:19 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 17:08:19 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 17:08:19 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 17:08:19 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 17:08:19 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 17:11:54 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 17:11:54 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 17:11:54 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 17:12:19 <kern.err> proxy kernel: ng_mppc_decompress: 4082 packets dropped, node 0xfffff802506b3800
+Nov 23 17:12:19 <kern.err> proxy kernel: ng_mppc_decompress: 4083 packets dropped, node 0xfffff802506b3800
+Nov 23 17:12:19 <kern.err> proxy kernel: ng_mppc_decompress: 4084 packets dropped, node 0xfffff802506b3800
+Nov 23 17:12:19 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 17:12:19 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 17:12:19 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 17:12:19 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 17:12:19 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 17:14:58 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 17:14:58 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 17:14:58 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 17:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 17:17:47 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 17:21:14 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 17:21:14 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 17:21:14 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 17:24:37 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 17:24:37 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 17:24:37 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 17:24:37 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 17:27:10 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 17:27:10 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 17:27:10 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 17:36:10 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 17:36:10 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 17:39:16 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 17:39:16 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 17:39:16 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 17:39:16 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 17:39:16 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 17:39:16 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 23 17:39:16 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff802506b3800
+Nov 23 19:28:33 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff802506b3800
+Nov 23 20:08:56 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 20:51:54 <kern.err> proxy syslogd: last message repeated 1 times
+Nov 23 22:30:54 <kern.err> proxy kernel: ng_mppc_decompress: 4085 packets dropped, node 0xfffff802506b3800
+Nov 23 22:30:54 <kern.err> proxy kernel: ng_mppc_decompress: 4086 packets dropped, node 0xfffff802506b3800
+Nov 23 22:30:54 <kern.err> proxy kernel: ng_mppc_decompress: 4087 packets dropped, node 0xfffff802506b3800
+Nov 23 22:30:54 <kern.err> proxy kernel: ng_mppc_decompress: 4088 packets dropped, node 0xfffff802506b3800
+Nov 23 22:30:54 <kern.err> proxy kernel: ng_mppc_decompress: 4089 packets dropped, node 0xfffff802506b3800
+Nov 23 22:30:54 <kern.err> proxy kernel: ng_mppc_decompress: 4090 packets dropped, node 0xfffff802506b3800
+Nov 23 22:30:54 <kern.err> proxy kernel: ng_mppc_decompress: 4091 packets dropped, node 0xfffff802506b3800
+Nov 23 22:30:54 <kern.err> proxy kernel: ng_mppc_decompress: 4092 packets dropped, node 0xfffff802506b3800
+Nov 24 00:05:27 <kern.err> proxy kernel: ng_mppc_decompress: 4065 packets dropped, node 0xfffff802506b3800
+Nov 24 00:05:27 <kern.err> proxy kernel: ng_mppc_decompress: 4066 packets dropped, node 0xfffff802506b3800
+Nov 24 00:05:27 <kern.err> proxy kernel: ng_mppc_decompress: 4067 packets dropped, node 0xfffff802506b3800
+Nov 24 00:05:27 <kern.err> proxy kernel: ng_mppc_decompress: 4068 packets dropped, node 0xfffff802506b3800
+Nov 24 00:05:27 <kern.err> proxy kernel: ng_mppc_decompress: 4069 packets dropped, node 0xfffff802506b3800
+Nov 24 00:05:27 <kern.err> proxy kernel: ng_mppc_decompress: 4070 packets dropped, node 0xfffff802506b3800
+Nov 24 00:23:23 <kern.err> proxy kernel: ng_mppc_decompress: 4078 packets dropped, node 0xfffff802506b3800
+Nov 24 00:23:23 <kern.err> proxy kernel: ng_mppc_decompress: 4079 packets dropped, node 0xfffff802506b3800
+Nov 24 00:23:23 <kern.err> proxy kernel: ng_mppc_decompress: 4080 packets dropped, node 0xfffff802506b3800
+Nov 24 00:23:23 <kern.err> proxy kernel: ng_mppc_decompress: 4081 packets dropped, node 0xfffff802506b3800
+Nov 24 08:46:13 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 35 packets/sec
+Nov 24 10:42:03 <auth.err> proxy sshd[76706]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Nov 24 11:45:39 <auth.err> proxy sshd[91092]: error: PAM: Authentication error for root from 188.162.229.3
+Nov 24 11:45:58 <auth.err> proxy syslogd: last message repeated 1 times
+Nov 24 13:30:40 <kern.notice> proxy kernel: Limiting open port RST response from 44 to 42 packets/sec
+Nov 24 13:49:31 <kern.notice> proxy kernel: Limiting open port RST response from 92 to 57 packets/sec
+Nov 24 16:53:19 <kern.notice> proxy kernel: Limiting open port RST response from 63 to 63 packets/sec
+Nov 24 17:05:16 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 62 packets/sec
+Nov 24 20:22:17 <kern.info> proxy kernel: arp: 192.168.1.183 moved from 00:1e:67:c8:85:ef to 00:1e:67:c8:88:d8 on em0
+Nov 25 04:21:59 <auth.err> proxy sshd[25698]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Nov 25 08:13:10 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 65 packets/sec
+Nov 25 10:13:26 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 36 packets/sec
+Nov 25 11:12:57 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 65 packets/sec
+Nov 25 12:12:43 <kern.notice> proxy kernel: Limiting open port RST response from 81 to 53 packets/sec
+Nov 25 13:13:45 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 34 packets/sec
+Nov 25 14:12:29 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 54 packets/sec
+Nov 25 15:12:57 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 61 packets/sec
+Nov 25 16:12:35 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 45 packets/sec
+Nov 26 08:08:31 <kern.notice> proxy kernel: Limiting open port RST response from 82 to 42 packets/sec
+Nov 26 08:21:12 <kern.notice> proxy kernel: Limiting open port RST response from 59 to 55 packets/sec
+Nov 26 09:09:07 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 58 packets/sec
+Nov 26 10:08:10 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 42 packets/sec
+Nov 26 11:08:04 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 51 packets/sec
+Nov 26 12:08:19 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 52 packets/sec
+Nov 26 13:08:48 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 60 packets/sec
+Nov 26 14:08:25 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 66 packets/sec
+Nov 27 08:08:36 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 59 packets/sec
+Nov 27 10:07:54 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 58 packets/sec
+Nov 27 11:11:08 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 50 packets/sec
+Nov 27 12:08:23 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 39 packets/sec
+Nov 27 12:14:09 <kern.notice> proxy kernel: Limiting open port RST response from 49 to 50 packets/sec
+Nov 27 13:09:23 <kern.notice> proxy kernel: Limiting open port RST response from 93 to 42 packets/sec
+Nov 27 13:22:50 <kern.notice> proxy kernel: Limiting open port RST response from 48 to 52 packets/sec
+Nov 27 13:47:24 <kern.notice> proxy kernel: Limiting open port RST response from 71 to 41 packets/sec
+Nov 27 14:08:03 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 63 packets/sec
+Nov 27 15:08:28 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 58 packets/sec
+Nov 27 16:07:55 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 57 packets/sec
+Nov 28 23:58:02 <local4.notice> proxy squid[35866]: Squid Parent: squid-1 process 35868 exited with status 0
+Nov 28 23:58:02 <local4.notice> proxy squid[16213]: Squid Parent: will start 1 kids
+Nov 28 23:58:02 <local4.notice> proxy squid[16213]: Squid Parent: (squid-1) process 16215 started
+Nov 29 04:51:02 <ntp.notice> proxy ntpd[1222]: leapsecond file ('/var/db/ntpd.leap-seconds.list'): loaded, expire=2027-06-28T00:00:00Z last=2017-01-01T00:00:00Z ofs=37
+Nov 29 06:35:06 <auth.err> proxy sshd[8633]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Nov 29 20:17:06 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff801da272500
+Nov 29 21:10:26 <auth.err> proxy sshd[15042]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Nov 30 08:14:15 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 45 packets/sec
+Nov 30 09:14:09 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 60 packets/sec
+Nov 30 09:37:14 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 36 packets/sec
+Nov 30 10:14:14 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 61 packets/sec
+Nov 30 12:10:54 <kern.notice> proxy kernel: Limiting open port RST response from 71 to 47 packets/sec
+Nov 30 12:13:55 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 34 packets/sec
+Nov 30 13:14:04 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 38 packets/sec
+Nov 30 14:13:55 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 60 packets/sec
+Nov 30 15:14:28 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 40 packets/sec
+Nov 30 16:14:38 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 37 packets/sec
+Nov 30 22:05:58 <auth.err> proxy sshd[76077]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Dec  1 01:57:53 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff801da272500
+Dec  1 08:22:59 <kern.notice> proxy kernel: Limiting open port RST response from 66 to 37 packets/sec
+Dec  1 08:31:49 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 39 packets/sec
+Dec  1 09:31:24 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 48 packets/sec
+Dec  1 10:26:44 <kern.notice> proxy kernel: Limiting open port RST response from 58 to 65 packets/sec
+Dec  1 12:55:42 <kern.notice> proxy kernel: Limiting open port RST response from 96 to 58 packets/sec
+Dec  1 13:52:31 <kern.notice> proxy kernel: Limiting open port RST response from 89 to 53 packets/sec
+Dec  1 16:29:47 <kern.notice> proxy kernel: Limiting open port RST response from 65 to 58 packets/sec
+Dec  1 19:57:43 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Name does not resolve (8)
+Dec  1 20:15:00 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Address family for hostname not supported (1)
+Dec  1 23:05:06 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff801ca921a00
+Dec  1 23:31:45 <kern.err> proxy syslogd: last message repeated 1 times
+Dec  2 02:55:13 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Name does not resolve (8)
+Dec  2 02:56:19 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 02:58:29 <ntp.err> proxy syslogd: last message repeated 2 times
+Dec  2 02:59:32 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 03:00:41 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Name does not resolve (8)
+Dec  2 03:01:49 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 03:18:19 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 03:23:45 <ntp.err> proxy syslogd: last message repeated 5 times
+Dec  2 03:28:55 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Address family for hostname not supported (1)
+Dec  2 03:30:04 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 03:32:11 <ntp.err> proxy syslogd: last message repeated 2 times
+Dec  2 03:34:22 <ntp.err> proxy syslogd: last message repeated 2 times
+Dec  2 03:40:03 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Name does not resolve (8)
+Dec  2 03:58:57 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:00:01 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Name does not resolve (8)
+Dec  2 04:01:07 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:02:11 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:02:37 <ntp.warn> proxy ntpd[1222]: no peer for too long, server running free now
+Dec  2 04:03:14 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Address family for hostname not supported (1)
+Dec  2 04:13:29 <ntp.warn> proxy ntpd[1222]: no peer for too long, server running free now
+Dec  2 04:14:02 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Address family for hostname not supported (1)
+Dec  2 04:15:08 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:16:10 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:23:50 <ntp.err> proxy syslogd: last message repeated 3 times
+Dec  2 04:25:11 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Name does not resolve (8)
+Dec  2 04:26:17 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:28:26 <ntp.err> proxy syslogd: last message repeated 2 times
+Dec  2 04:29:34 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:34:44 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Address family for hostname not supported (1)
+Dec  2 04:50:09 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:53:16 <ntp.warn> proxy ntpd[1222]: no peer for too long, server running free now
+Dec  2 04:55:39 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Address family for hostname not supported (1)
+Dec  2 04:56:41 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 04:58:53 <ntp.err> proxy syslogd: last message repeated 2 times
+Dec  2 04:59:58 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 05:56:50 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Address family for hostname not supported (1)
+Dec  2 05:57:56 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 05:59:02 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 06:00:09 <ntp.err> proxy ntpd[1222]: error resolving pool 0.freebsd.pool.ntp.org: Address family for hostname not supported (1)
+Dec  2 06:01:16 <ntp.err> proxy syslogd: last message repeated 1 times
+Dec  2 06:03:30 <ntp.err> proxy syslogd: last message repeated 2 times
+Dec  2 08:16:46 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 55 packets/sec
+Dec  2 09:16:45 <kern.notice> proxy syslogd: last message repeated 1 times
+Dec  2 10:16:41 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 47 packets/sec
+Dec  2 11:16:41 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 37 packets/sec
+Dec  2 11:58:23 <kern.notice> proxy kernel: Limiting open port RST response from 68 to 64 packets/sec
+Dec  3 06:29:30 <auth.err> proxy sshd[66067]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Dec  3 08:37:08 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 61 packets/sec
+Dec  3 09:37:23 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 46 packets/sec
+Dec  3 10:37:23 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 64 packets/sec
+Dec  3 13:36:45 <kern.notice> proxy kernel: Limiting open port RST response from 76 to 35 packets/sec
+Dec  3 14:03:10 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 41 packets/sec
+Dec  3 14:06:21 <auth.err> proxy sshd[74647]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Dec  3 14:36:50 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 60 packets/sec
+Dec  3 15:36:43 <kern.notice> proxy kernel: Limiting open port RST response from 64 to 54 packets/sec
+Dec  3 16:36:43 <kern.notice> proxy kernel: Limiting open port RST response from 75 to 38 packets/sec
+Dec  4 14:04:59 <kern.notice> proxy kernel: Limiting open port RST response from 77 to 66 packets/sec
+Dec  4 16:16:42 <kern.notice> proxy kernel: Limiting open port RST response from 76 to 48 packets/sec
+Dec  4 17:38:27 <kern.err> proxy kernel: ng_mppc_decompress: 4093 packets dropped, node 0xfffff8017f0b4300
+Dec  4 21:54:37 <auth.err> proxy sshd[27873]: error: Fssh_kex_exchange_identification: banner line contains invalid characters
+Dec  4 22:04:00 <auth.err> proxy sshd[29964]: error: PAM: Authentication error for root from 192.168.1.233
+Dec  4 22:31:24 <user.notice> proxy pkg-static[37103]: bsddialog-1.0.1 installed
+Dec  4 22:31:24 <user.notice> proxy pkg-static[37220]: portconfig-0.6.1_1 installed
+Dec  4 22:41:54 <user.notice> proxy pkg-static[41841]: nrpe-4.1.0 installed
+Dec  4 22:50:19 <daemon.notice> proxy nrpe[43995]: Starting up daemon
+Dec  4 23:10:52 <user.notice> proxy pkg-static[49080]: doas-6.3p12 installed
+Dec  4 23:25:23 <daemon.notice> proxy nrpe[43995]: Caught SIGTERM - shutting down...
+Dec  4 23:25:23 <daemon.notice> proxy nrpe[43995]: Daemon shutdown
+Dec  4 23:25:23 <user.notice> proxy root[52780]: /usr/local/etc/rc.d/nrpe: WARNING: failed precmd routine for nrpe
+Dec  4 23:30:13 <daemon.notice> proxy nrpe[54119]: Starting up daemon
+Dec  4 23:30:13 <daemon.err> proxy nrpe[54119]: Error: NRPE daemon cannot be run as user/group root!
+Dec  4 23:35:20 <daemon.notice> proxy nrpe[55310]: Starting up daemon
+Dec  5 00:02:03 <daemon.notice> proxy nrpe[55310]: Caught SIGTERM - shutting down...
+Dec  5 00:02:03 <daemon.notice> proxy nrpe[55310]: Daemon shutdown
+Dec  5 00:02:03 <daemon.notice> proxy nrpe[61763]: Starting up daemon
+Dec  5 00:17:31 <daemon.notice> proxy nrpe[61763]: Caught SIGTERM - shutting down...
+Dec  5 00:17:31 <daemon.notice> proxy nrpe[61763]: Daemon shutdown
+Dec  5 00:17:31 <daemon.notice> proxy nrpe[65725]: Starting up daemon
+Dec  5 03:03:45 <daemon.err> proxy nrpe[9554]: Host 69.5.169.104 is not allowed to talk to us!
+Dec  5 03:07:38 <daemon.err> proxy nrpe[10626]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:07:38 <daemon.err> proxy nrpe[10628]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:07:39 <daemon.err> proxy nrpe[10630]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:07:39 <daemon.err> proxy nrpe[10632]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:07:39 <daemon.err> proxy nrpe[10634]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:07:40 <daemon.err> proxy nrpe[10636]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:07:40 <daemon.err> proxy nrpe[10638]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:07:40 <daemon.err> proxy nrpe[10640]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:07:41 <daemon.err> proxy nrpe[10642]: Host 89.21.67.143 is not allowed to talk to us!
+Dec  5 03:14:19 <daemon.err> proxy nrpe[12508]: Host 64.205.72.34 is not allowed to talk to us!
+Dec  5 03:14:19 <daemon.err> proxy nrpe[12510]: Host 64.205.72.34 is not allowed to talk to us!
+Dec  5 03:14:19 <daemon.err> proxy nrpe[12512]: Host 64.205.72.34 is not allowed to talk to us!
+Dec  5 03:14:20 <daemon.err> proxy nrpe[12514]: Host 64.205.72.34 is not allowed to talk to us!
+Dec  5 06:09:02 <daemon.err> proxy nrpe[58612]: Host 91.230.168.153 is not allowed to talk to us!
+Dec  5 06:09:05 <daemon.err> proxy nrpe[58614]: Host 91.230.168.51 is not allowed to talk to us!
+Dec  5 07:37:59 <kern.err> proxy kernel: ng_mppc_decompress: 4094 packets dropped, node 0xfffff8017f0b4300
+Dec  5 07:40:29 <kern.err> proxy syslogd: last message repeated 1 times
+Dec  5 12:39:09 <daemon.err> proxy nrpe[60263]: Could not read request from client 192.168.1.13, bailing out...
+Dec  5 23:58:02 <local4.notice> proxy squid[16213]: Squid Parent: squid-1 process 16215 exited with status 0
+Dec  5 23:58:02 <local4.notice> proxy squid[46376]: Squid Parent: will start 1 kids
+Dec  5 23:58:02 <local4.notice> proxy squid[46376]: Squid Parent: (squid-1) process 46378 started
+Dec  6 12:42:08 <daemon.err> proxy nrpe[82071]: Could not read request from client 192.168.1.13, bailing out...
+Dec  6 13:12:48 <daemon.err> proxy nrpe[96891]: Host 5.226.140.124 is not allowed to talk to us!
+Dec  6 13:12:53 <daemon.err> proxy nrpe[96941]: Host 81.19.216.102 is not allowed to talk to us!
+Dec  6 13:12:53 <daemon.err> proxy nrpe[96943]: Host 81.19.216.102 is not allowed to talk to us!
+Dec  6 13:12:53 <daemon.err> proxy nrpe[96945]: Host 81.19.216.102 is not allowed to talk to us!
+Dec  7 07:36:50 <daemon.err> proxy nrpe[78289]: Host 194.187.176.95 is not allowed to talk to us!
